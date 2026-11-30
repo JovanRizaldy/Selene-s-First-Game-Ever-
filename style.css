@@ -1,0 +1,172 @@
+/* General styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #fff0f5, #ffe1ec);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #88566b;
+}
+
+/* Main container */
+.game-container {
+    width: 100%;
+    max-width: 430px;
+    background: #fffafd;
+    border-radius: 28px;
+    padding: 25px 20px;
+    box-shadow: 0 10px 35px rgba(220, 130, 165, 0.18);
+    text-align: center;
+}
+
+/* Header */
+.game-header {
+    margin-bottom: 25px;
+}
+
+.heart-icon {
+    font-size: 42px;
+    color: #f28eae;
+    margin-bottom: 5px;
+}
+
+.game-header h1 {
+    font-size: 30px;
+    color: #e879a0;
+    margin-bottom: 8px;
+}
+
+.game-header p {
+    font-size: 14px;
+    color: #b68b9e;
+}
+
+/* Game information */
+.game-info {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.info-card {
+    background: #fff0f5;
+    padding: 10px 25px;
+    border-radius: 15px;
+    min-width: 110px;
+}
+
+.info-card span {
+    display: block;
+    font-size: 12px;
+    color: #bb8b9e;
+    margin-bottom: 5px;
+}
+
+.info-card strong {
+    font-size: 20px;
+    color: #e879a0;
+}
+
+/* Puzzle board */
+.puzzle-board {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 0;
+    background: #ffeaf1;
+    padding: 0;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+
+
+.puzzle-tile {
+    border: none;
+    border-radius: 0;
+    background-color: #f9c5d6;
+    background-repeat: no-repeat;
+    background-size: 300% 300%;
+    color: transparent;
+    font-size: 0;
+    cursor: pointer;
+    touch-action: manipulation;
+
+    /* Natural sliding animation */
+    transition:
+        transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.2s ease;
+
+    will-change: transform;
+}
+
+.puzzle-tile:active {
+    opacity: 0.85;
+}
+
+.puzzle-tile.empty {
+    background: #ffeaf1;
+    cursor: default;
+    transition: none;
+}
+
+/* Buttons */
+.game-controls {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.game-controls button {
+    flex: 1;
+    padding: 14px 10px;
+    border: none;
+    border-radius: 15px;
+    background: #f28eae;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.game-controls button:hover {
+    background: #e879a0;
+}
+
+.game-controls button:active {
+    transform: scale(0.97);
+}
+
+/* Footer */
+footer {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #c99bad;
+}
+
+/* Mobile adjustments */
+@media (max-width: 380px) {
+    .game-container {
+        padding: 20px 15px;
+    }
+
+    .game-header h1 {
+        font-size: 26px;
+    }
+
+    .puzzle-tile {
+        font-size: 23px;
+    }
+}
