@@ -262,11 +262,14 @@ function moveTile(index) {
             puzzleCompleted = true;
             
             stopTimer();
-
+         
+            const stars = calculateStars();
+         
             setTimeout(() => {
                 alert(
                     "Omedettoooo!!!!\n\n" +
                     "Ternyata putrinya Om Yon pinter ehek ❤️\n" +
+                    "Rating: " + "⭐".repeat(stars) + "\n\n" +
                     "Keren bangettttt honey bisa kelarin dalam " + moves +
                     " gerakan dan " + formatTime(seconds) + "!!!!!🔥"
                 );
@@ -365,6 +368,21 @@ function stopTimer() {
         clearInterval(timerInterval);
         timerInterval = null;
     }
+}
+
+
+ // Calculate star rating based on moves
+function calculateStars() {
+
+    if (moves <= 40) {
+        return 3;
+    }
+
+    if (moves <= 70) {
+        return 2;
+    }
+
+    return 1;
 }
 
 // Check whether puzzle is solved
