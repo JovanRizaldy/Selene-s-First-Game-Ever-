@@ -49,6 +49,13 @@ const timerDisplay = document.getElementById("timer");
 const shuffleButton = document.getElementById("shuffle-btn");
 const previewButton = document.getElementById("preview-btn");
 
+// Victory popup elements
+const victoryModal = document.getElementById("victory-modal");
+const victoryStars = document.getElementById("victory-stars");
+const victoryRatingText = document.getElementById("victory-rating-text");
+const victoryMoves = document.getElementById("victory-moves");
+const victoryTime = document.getElementById("victory-time");
+const playAgainButton = document.getElementById("play-again-btn");
 
  // Select a random photo without repeating
 function getNextPuzzleImage() {
@@ -256,26 +263,19 @@ function moveTile(index) {
 
         isAnimating = false;
 
-        // Check if puzzle is solved
-        if (checkWin()) {
-
-            puzzleCompleted = true;
-            
-            stopTimer();
-         
-            const stars = calculateStars();
-         
-            setTimeout(() => {
-                alert(
-                    "Omedettoooo!!!!\n\n" +
-                    "Ternyata putrinya Om Yon pinter ehek ❤️\n" +
-                    "Rating: " + "⭐".repeat(stars) + "\n\n" +
-                    "Keren bangettttt honey bisa kelarin dalam " + moves +
-                    " gerakan dan " + formatTime(seconds) + "!!!!!🔥"
-                );
-            }, 250);
-        }
-
+    // Check if puzzle is solved
+    if (checkWin()) {
+    
+        puzzleCompleted = true;
+    
+        stopTimer();
+    
+        // Show victory popup after tile animation
+        setTimeout(() => {
+            showVictoryPopup();
+        }, 250);
+    }
+     
     }, ANIMATION_DURATION + 30);
 }
 
@@ -385,6 +385,26 @@ function calculateStars() {
     return 1;
 }
 
+// Show victory popup
+function showVictoryPopup() {
+
+    const stars = calculateStars();
+
+    // Display earned stars
+    victoryStars.textContent = "⭐".repeat(stars);
+
+    // Display rating description
+    victoryRatingText.textContent =
+        stars + " out of 3 stars!";
+
+    // Display game statistics
+    victoryMoves.textContent = moves;
+    victoryTime.textContent = formatTime(seconds);
+
+    // Show popup
+    victoryModal.hidden = false;
+}
+
 // Check whether puzzle is solved
 function checkWin() {
     for (let i = 0; i < 8; i++) {
@@ -406,6 +426,17 @@ shuffleButton.addEventListener("click", shufflePuzzle);
 
 // Start game with a random photo
 currentPuzzleImage = getNextPuzzleImage();
+
+// Play Again button
+playAgainButton.addEventListener("click", () => {
+
+    // Close victory popup
+    victoryModal.hidden = true;
+
+    // Start a new puzzle
+    shufflePuzzle();
+
+});
 
 createSolvedPuzzle();
 shufflePuzzle();
