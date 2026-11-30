@@ -5,8 +5,25 @@
 const SIZE = 3;
 const EMPTY = 0;
 
-// Default girlfriend photo
-const PUZZLE_IMAGE = "assets/pz-selene-1.jpeg";
+ // Puzzle photo collection
+const PUZZLE_IMAGES = [
+    "assets/pz-selene-1.jpeg",
+    "assets/pz-selene-2.jpeg",
+    "assets/pz-selene-3.jpeg",
+    "assets/pz-selene-4.jpeg",
+    "assets/pz-selene-5.jpeg",
+    "assets/pz-selene-6.jpeg",
+    "assets/pz-selene-7.jpeg",
+    "assets/pz-selene-8.jpeg",
+    "assets/pz-selene-9.jpeg",
+    "assets/pz-selene-10.jpeg"
+];
+
+// Photo rotation state
+let currentPuzzleImage = "";
+let photoDeck = [];
+let lastSelectedPhoto = null;
+let puzzleCompleted = false;
 
 // Game state
 let tiles = [];
@@ -14,6 +31,7 @@ let moves = 0;
 let seconds = 0;
 let timerInterval = null;
 let gameStarted = false;
+
 // Animation settings
 const ANIMATION_DURATION = 220;
 
@@ -31,6 +49,41 @@ const timerDisplay = document.getElementById("timer");
 const shuffleButton = document.getElementById("shuffle-btn");
 const previewButton = document.getElementById("preview-btn");
 
+
+ // Select a random photo without repeating
+function getNextPuzzleImage() {
+
+    // Refill and shuffle the collection when empty
+    if (photoDeck.length === 0) {
+
+        photoDeck = [...PUZZLE_IMAGES];
+
+        // Fisher-Yates shuffle
+        for (let i = photoDeck.length - 1; i > 0; i--) {
+
+            const j = Math.floor(Math.random() * (i + 1));
+
+            [photoDeck[i], photoDeck[j]] =
+                [photoDeck[j], photoDeck[i]];
+        }
+
+        // Avoid repeating the last photo across cycles
+        if (
+            photoDeck.length > 1 &&
+            photoDeck[photoDeck.length - 1] === lastSelectedPhoto
+        ) {
+            [photoDeck[0], photoDeck[photoDeck.length - 1]] =
+                [photoDeck[photoDeck.length - 1], photoDeck[0]];
+        }
+    }
+
+    const selectedPhoto = photoDeck.pop();
+
+    lastSelectedPhoto = selectedPhoto;
+
+    return selectedPhoto;
+}
+
 // Create solved puzzle
 function createSolvedPuzzle() {
     tiles = [1, 2, 3, 4, 5, 6, 7, 8, EMPTY];
@@ -43,7 +96,7 @@ function createTileElement(tile) {
     button.classList.add("puzzle-tile");
 
     button.style.backgroundImage =
-        `url("${PUZZLE_IMAGE}")`;
+        `url("${currentPuzzleImage}")`;
 
     button.style.backgroundSize = "300% 300%";
 
@@ -100,6 +153,10 @@ function renderBoard(animate = false) {
                 createTileElement(tile)
             );
         }
+
+    // Update existing tile with the current photo
+    tileElements.get(tile).style.backgroundImage =
+        `url("${currentPuzzleImage}")`;
     });
 
     // Update tile positions
@@ -170,6 +227,8 @@ function isAdjacent(index1, index2) {
 // Move a tile with natural animation
 function moveTile(index) {
 
+    if (isAnimating || puzzleCompleted) return;
+    
     if (isAnimating) return;
 
     const emptyIndex = findEmptyTile();
@@ -199,6 +258,9 @@ function moveTile(index) {
 
         // Check if puzzle is solved
         if (checkWin()) {
+
+            puzzleCompleted = true;
+            
             stopTimer();
 
             setTimeout(() => {
@@ -216,6 +278,13 @@ function moveTile(index) {
 
 // Shuffle puzzle using valid moves
 function shufflePuzzle() {
+    
+    // Select a new photo only after completing the previous puzzle
+    if (puzzleCompleted) {
+        currentPuzzleImage = getNextPuzzleImage();
+        puzzleCompleted = false;
+}
+    
     createSolvedPuzzle();
 
     let previousEmptyIndex = -1;
@@ -317,6 +386,8 @@ previewButton.addEventListener("click", () => {
 // Shuffle button
 shuffleButton.addEventListener("click", shufflePuzzle);
 
-// Start game
+// Start game with a random photo
+currentPuzzleImage = getNextPuzzleImage();
+
 createSolvedPuzzle();
 shufflePuzzle();
