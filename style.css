@@ -170,3 +170,189 @@ footer {
         font-size: 23px;
     }
 }
+
+/* Victory Popup Overlay */
+.victory-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: rgba(100, 55, 75, 0.45);
+    backdrop-filter: blur(6px);
+
+    animation: fadeIn 0.3s ease;
+}
+
+/* Keep hidden popup completely invisible */
+.victory-modal[hidden] {
+    display: none;
+}
+
+/* Popup Card */
+.victory-content {
+    width: 100%;
+    max-width: 360px;
+
+    background: #fffafd;
+    border-radius: 25px;
+
+    padding: 30px 22px;
+
+    text-align: center;
+
+    box-shadow: 0 15px 45px rgba(180, 90, 125, 0.25);
+
+    animation: popupAppear 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Celebration decoration */
+.victory-decoration {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+/* Popup heading */
+.victory-content h2 {
+    color: #e879a0;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.victory-subtitle {
+    color: #a66b83;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.victory-divider {
+    height: 1px;
+    background: #f5dce6;
+    margin: 20px 0;
+}
+
+/* Star rating */
+.rating-title {
+    color: #bb8b9e;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.victory-stars {
+    font-size: 35px;
+    letter-spacing: 5px;
+    margin-bottom: 8px;
+
+    animation: starsAppear 0.6s ease;
+}
+
+.rating-description {
+    color: #e879a0;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Game statistics */
+.victory-stats {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+
+    margin: 22px 0;
+}
+
+.victory-stat {
+    flex: 1;
+    background: #fff0f5;
+    padding: 13px 8px;
+    border-radius: 15px;
+}
+
+.victory-stat span {
+    display: block;
+    font-size: 12px;
+    color: #bb8b9e;
+    margin-bottom: 6px;
+}
+
+.victory-stat strong {
+    font-size: 20px;
+    color: #e879a0;
+}
+
+/* Personalized message */
+.victory-message {
+    color: #a66b83;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+/* Play Again button */
+.play-again-btn {
+    width: 100%;
+    padding: 15px;
+
+    border: none;
+    border-radius: 15px;
+
+    background: #f28eae;
+    color: white;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease,
+                transform 0.2s ease;
+}
+
+.play-again-btn:hover {
+    background: #e879a0;
+}
+
+.play-again-btn:active {
+    transform: scale(0.97);
+}
+
+/* Popup animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes popupAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes starsAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
