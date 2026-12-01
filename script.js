@@ -7,16 +7,8 @@ const EMPTY = 0;
 
  // Puzzle photo collection
 const PUZZLE_IMAGES = [
-    "assets/pz-selene-1.jpeg",
-    "assets/pz-selene-2.jpeg",
-    "assets/pz-selene-3.jpeg",
-    "assets/pz-selene-4.jpeg",
-    "assets/pz-selene-5.jpeg",
-    "assets/pz-selene-6.jpeg",
-    "assets/pz-selene-7.jpeg",
-    "assets/pz-selene-8.jpeg",
-    "assets/pz-selene-9.jpeg",
-    "assets/pz-selene-10.jpeg"
+    "seleneGame (1).jpeg",
+    "seleneGame (2).jpeg"
 ];
 
 // Photo rotation state
