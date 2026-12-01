@@ -377,14 +377,6 @@ const isCorrectPlacement =
 // Shuffle puzzle using valid moves
 function shufflePuzzle() {
 
-    // Stop if all shuffle attempts have been used
-    if (shuffleCount >= MAX_SHUFFLES) {
-        return;
-    }
-
-    // Count this shuffle
-    shuffleCount++;
-    
     // Select a new photo only after completing the previous puzzle
     if (puzzleCompleted) {
         currentPuzzleImage = getNextPuzzleImage();
@@ -393,7 +385,15 @@ function shufflePuzzle() {
         // Reset shuffle allowance for the new puzzle
         shuffleCount = 0;
     }
-    
+
+    // Stop if all shuffle attempts have been used
+    if (shuffleCount >= MAX_SHUFFLES) {
+        return;
+    }
+
+    // Count this shuffle
+    shuffleCount++;
+
     createSolvedPuzzle();
 
     let previousEmptyIndex = -1;
@@ -489,9 +489,9 @@ function updateTimer() {
 }
 
 function updateShuffleButton() {
-    shuffleBtn.disabled = shuffleCount >= MAX_SHUFFLES;
+    shuffleButton.disabled = shuffleCount >= MAX_SHUFFLES;
 
-    shuffleBtn.textContent =
+    shuffleButton.textContent =
         `Acak (${MAX_SHUFFLES - shuffleCount} tersisa)`;
 }
 
