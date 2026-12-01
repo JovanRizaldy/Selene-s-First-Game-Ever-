@@ -47,6 +47,8 @@ let moves = 0;
 let seconds = 0;
 let timerInterval = null;
 let gameStarted = false;
+let shuffleCount = 0;
+const MAX_SHUFFLES = 3;
 
 // Animation settings
 const ANIMATION_DURATION = 220;
@@ -374,12 +376,23 @@ const isCorrectPlacement =
 
 // Shuffle puzzle using valid moves
 function shufflePuzzle() {
+
+    // Stop if all shuffle attempts have been used
+    if (shuffleCount >= MAX_SHUFFLES) {
+        return;
+    }
+
+    // Count this shuffle
+    shuffleCount++;
     
     // Select a new photo only after completing the previous puzzle
     if (puzzleCompleted) {
         currentPuzzleImage = getNextPuzzleImage();
         puzzleCompleted = false;
-}
+
+        // Reset shuffle allowance for the new puzzle
+        shuffleCount = 0;
+    }
     
     createSolvedPuzzle();
 
@@ -427,6 +440,7 @@ function shufflePuzzle() {
     updateMoves();
     updateTimer();
     updateProgress();
+    updateShuffleButton();
     renderBoard();
 }
 
@@ -472,6 +486,13 @@ function formatTime(totalSeconds) {
 // Update timer display
 function updateTimer() {
     timerDisplay.textContent = formatTime(seconds);
+}
+
+function updateShuffleButton() {
+    shuffleBtn.disabled = shuffleCount >= MAX_SHUFFLES;
+
+    shuffleBtn.textContent =
+        `Acak (${MAX_SHUFFLES - shuffleCount} tersisa)`;
 }
 
 // Start timer
@@ -609,7 +630,7 @@ function createHeartExplosion() {
 // Show victory popup
 function showVictoryPopup() {
     document.body.classList.remove("focus-mode");
-    
+
     const stars = calculateStars();
 
     // Award points and tokens
