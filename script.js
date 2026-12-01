@@ -49,6 +49,10 @@ const timerDisplay = document.getElementById("timer");
 const shuffleButton = document.getElementById("shuffle-btn");
 const previewButton = document.getElementById("preview-btn");
 
+// Puzzle start cover elements
+const puzzleCover = document.getElementById("puzzle-cover");
+const startPuzzleButton = document.getElementById("start-puzzle-btn");
+
 // Victory popup elements
 const victoryModal = document.getElementById("victory-modal");
 const victoryStars = document.getElementById("victory-stars");
@@ -355,6 +359,9 @@ function shufflePuzzle() {
     seconds = 0;
     gameStarted = false;
 
+    // Conceal puzzle until Start button is pressed
+    puzzleCover.hidden = false;
+
     stopTimer();
     updateMoves();
     updateTimer();
@@ -517,6 +524,14 @@ previewButton.addEventListener("click", () => {
 
 // Shuffle button
 shuffleButton.addEventListener("click", shufflePuzzle);
+
+// Start puzzle button
+startPuzzleButton.addEventListener("click", () => {
+
+    // Reveal the puzzle
+    puzzleCover.hidden = true;
+
+});
 
 // Start game with a random photo
 currentPuzzleImage = getNextPuzzleImage();

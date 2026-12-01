@@ -383,3 +383,104 @@ footer {
     font-size: 21px;
     color: #e879a0;
 }
+
+/* Puzzle Start Cover */
+.puzzle-board {
+    position: relative;
+}
+
+/* Cover overlay */
+.puzzle-cover {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: linear-gradient(
+        135deg,
+        #ffe1ec,
+        #fff0f5,
+        #ffd6e5
+    );
+
+    border-radius: 18px;
+
+    transition: opacity 0.35s ease;
+}
+
+/* Hidden cover */
+.puzzle-cover[hidden] {
+    display: none;
+}
+
+/* Cover content */
+.cover-content {
+    text-align: center;
+    max-width: 260px;
+}
+
+.cover-heart {
+    font-size: 55px;
+    margin-bottom: 12px;
+
+    animation: heartBeat 1.3s infinite;
+}
+
+.cover-content h2 {
+    color: #e879a0;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.cover-content p {
+    color: #a66b83;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+/* Start button */
+#start-puzzle-btn {
+    width: 100%;
+    padding: 15px 20px;
+
+    border: none;
+    border-radius: 15px;
+
+    background: #f28eae;
+    color: white;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px rgba(220, 130, 165, 0.25);
+
+    transition: background 0.2s ease,
+                transform 0.2s ease;
+}
+
+#start-puzzle-btn:hover {
+    background: #e879a0;
+}
+
+#start-puzzle-btn:active {
+    transform: scale(0.96);
+}
+
+/* Heart animation */
+@keyframes heartBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
