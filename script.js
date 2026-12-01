@@ -277,11 +277,6 @@ function moveTile(index) {
 
     if (!isAdjacent(index, emptyIndex)) return;
 
-    if (!gameStarted) {
-        startTimer();
-        gameStarted = true;
-    }
-
     // Swap tiles
     [tiles[index], tiles[emptyIndex]] =
         [tiles[emptyIndex], tiles[index]];
@@ -527,10 +522,13 @@ shuffleButton.addEventListener("click", shufflePuzzle);
 
 // Start puzzle button
 startPuzzleButton.addEventListener("click", () => {
-
-    // Reveal the puzzle
     puzzleCover.hidden = true;
 
+    seconds = 0;
+    gameStarted = true;
+
+    updateTimer();
+    startTimer();
 });
 
 // Start game with a random photo
