@@ -464,7 +464,8 @@ function showVictoryPopup() {
 
     // Display rating description
     victoryRatingText.textContent =
-        stars + " dari bintang 3!";
+    "Bintang" +
+    stars + " dari 3!";
 
     // Display game statistics
     victoryMoves.textContent = moves;
