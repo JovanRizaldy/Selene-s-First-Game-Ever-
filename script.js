@@ -302,16 +302,44 @@ function moveTile(index) {
     if (!isAdjacent(index, emptyIndex)) return;
 
     // Swap tiles
-    [tiles[index], tiles[emptyIndex]] =
-        [tiles[emptyIndex], tiles[index]];
+[tiles[index], tiles[emptyIndex]] =
+    [tiles[emptyIndex], tiles[index]];
 
-    moves++;
-    updateMoves();
-    updateProgress();
+moves++;
+updateMoves();
+updateProgress();
+
+// Check whether the moved tile is now in its correct position
+const movedTile = tiles[emptyIndex];
+
+const isCorrectPlacement =
+    emptyIndex < SIZE * SIZE - 1 &&
+    movedTile === emptyIndex + 1;
 
     // Start animation
     isAnimating = true;
     renderBoard(true);
+
+    // Play correct placement effect
+    if (isCorrectPlacement) {
+
+        const correctTileElement = tileElements.get(movedTile);
+
+        correctTileElement.classList.remove("correct-placement");
+
+        // Restart the animation if necessary
+        void correctTileElement.offsetWidth;
+
+        correctTileElement.classList.add("correct-placement");
+
+        correctTileElement.addEventListener(
+            "animationend",
+            () => {
+                correctTileElement.classList.remove("correct-placement");
+            },
+            { once: true }
+        );
+    }
 
     // Finish animation
     setTimeout(() => {

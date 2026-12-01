@@ -1044,3 +1044,33 @@ body .victory-stat strong {
     margin: 0 !important;
     white-space: nowrap;
 }
+
+
+/* =================================
+   CORRECT TILE PLACEMENT EFFECT
+================================= */
+
+.puzzle-tile.correct-placement {
+    position: relative;
+    z-index: 5;
+    animation: correctPlacement 250ms ease-out;
+}
+
+@keyframes correctPlacement {
+    0% {
+        filter: brightness(1);
+        box-shadow: 0 0 0 rgba(255, 159, 201, 0);
+    }
+
+    40% {
+        filter: brightness(1.5);
+        box-shadow:
+            0 0 12px 5px rgba(255, 159, 201, 0.9),
+            inset 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+
+    100% {
+        filter: brightness(1);
+        box-shadow: 0 0 0 rgba(255, 159, 201, 0);
+    }
+}
