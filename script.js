@@ -407,14 +407,8 @@ function stopTimer() {
  // Calculate star rating based on moves
 function calculateStars() {
 
-    if (moves <= 40) {
-        return 3;
-    }
-
-    if (moves <= 70) {
-        return 2;
-    }
-
+    if (moves <= 50 && seconds <= 50) return 3;
+    if (moves <= 70 && seconds <= 100) return 2;
     return 1;
 }
 
