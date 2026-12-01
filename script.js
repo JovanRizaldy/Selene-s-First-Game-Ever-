@@ -16,7 +16,23 @@ const PUZZLE_IMAGES = [
     "assets/photo6.jpeg",
     "assets/photo7.jpeg",
     "assets/photo8.jpeg",
-    "assets/photo9.jpeg"
+    "assets/photo9.jpeg",
+    "assets/photo10.jpeg",
+    "assets/photo11.jpeg",
+    "assets/photo12.jpeg",
+    "assets/photo13.jpeg",
+    "assets/photo14.jpeg",
+    "assets/photo15.jpeg",
+    "assets/photo16.jpeg",
+    "assets/photo17.jpeg",
+    "assets/photo18.jpeg",
+    "assets/photo19.jpeg",
+    "assets/photo20.jpeg",
+    "assets/photo21.jpeg",
+    "assets/photo22.jpeg",
+    "assets/photo23.jpeg",
+    "assets/photo24.jpeg",
+    "assets/photo25.jpeg"
 ];
 
 // Photo rotation state
