@@ -461,7 +461,10 @@ function showVictoryPopup() {
 
     // Award points and tokens
     const earnedTokens = awardPuzzlePoints(stars);
-    completedPuzzleImage.src = currentPuzzleImage;
+    completedPuzzleImage.src = new URL(
+        currentPuzzleImage,
+        document.baseURI
+    ).href;
 
     // Display earned stars
     victoryStars.textContent = "⭐".repeat(stars);
