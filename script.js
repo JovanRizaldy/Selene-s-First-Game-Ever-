@@ -356,6 +356,9 @@ const isCorrectPlacement =
         // Start puzzle completion celebration
         board.classList.add("puzzle-complete");
 
+        // Create heart explosion
+        createHeartExplosion();
+
         // Show victory popup after celebration
         setTimeout(() => {
 
@@ -363,7 +366,7 @@ const isCorrectPlacement =
 
             showVictoryPopup();
 
-        }, 700);
+        }, 1700);
     }
 
     }, ANIMATION_DURATION + 30);
@@ -535,7 +538,63 @@ function awardPuzzlePoints(stars) {
     return earnedTokens;
 }
 
-// Show victory popup
+/* =================================
+   HEART EXPLOSION
+================================= */
+
+function createHeartExplosion() {
+
+    const hearts = ["💗", "💖", "💕", "💘", "❤️", "💝"];
+    const heartCount = 24;
+
+    for (let i = 0; i < heartCount; i++) {
+
+        const heart = document.createElement("span");
+
+        heart.classList.add("heart-particle");
+
+        heart.textContent =
+            hearts[Math.floor(Math.random() * hearts.length)];
+
+        // Random explosion direction
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 80 + Math.random() * 140;
+
+        const x = Math.cos(angle) * distance;
+        const y = Math.sin(angle) * distance;
+
+        heart.style.setProperty("--heart-x", `${x}px`);
+        heart.style.setProperty("--heart-y", `${y}px`);
+
+        heart.style.setProperty(
+            "--heart-rotation",
+            `${Math.random() * 360 - 180}deg`
+        );
+
+        heart.style.setProperty(
+            "--heart-size",
+            `${16 + Math.random() * 18}px`
+        );
+
+        heart.style.setProperty(
+            "--heart-duration",
+            `${0.9 + Math.random() * 0.6}s`
+        );
+
+        heart.style.setProperty(
+            "--heart-delay",
+            `${Math.random() * 150}ms`
+        );
+
+        board.appendChild(heart);
+
+        // Remove particle after animation
+        heart.addEventListener("animationend", () => {
+            heart.remove();
+        }, { once: true });
+    }
+}
+
 
 // Show victory popup
 function showVictoryPopup() {

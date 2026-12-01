@@ -1132,3 +1132,48 @@ body .victory-stat strong {
         filter: brightness(1);
     }
 }
+
+
+/* =================================
+   HEART EXPLOSION EFFECT
+================================= */
+
+.puzzle-board {
+    position: relative;
+}
+
+.heart-particle {
+    position: absolute;
+    z-index: 20;
+    left: 50%;
+    top: 50%;
+    pointer-events: none;
+    font-size: var(--heart-size, 22px);
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    animation: heartExplosion var(--heart-duration, 1.2s) ease-out forwards;
+    animation-delay: var(--heart-delay, 0ms);
+}
+
+@keyframes heartExplosion {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.2) rotate(0deg);
+    }
+
+    15% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.3) rotate(15deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(
+                calc(-50% + var(--heart-x)),
+                calc(-50% + var(--heart-y))
+            )
+            scale(0.6)
+            rotate(var(--heart-rotation));
+    }
+}
