@@ -608,7 +608,8 @@ function createHeartExplosion() {
 
 // Show victory popup
 function showVictoryPopup() {
-
+    document.body.classList.remove("focus-mode");
+    
     const stars = calculateStars();
 
     // Award points and tokens
@@ -686,25 +687,27 @@ previewButton.addEventListener("click", () => {
 shuffleButton.addEventListener("click", shufflePuzzle);
 
 startPuzzleButton.addEventListener("click", () => {
+
+    // Hide the puzzle cover
     puzzleCover.hidden = true;
 
-    // Trigger pop-in animations
-    const progressCard = document.querySelector(".progress-card");
+    // Activate Focus Mode
+    document.body.classList.add("focus-mode");
 
-    progressCard.classList.remove("pop-in");
-    board.classList.remove("pop-in");
+    // Start the entrance animation again
+    const focusArea = document.getElementById("focus-game-area");
 
-    // Restart animation
-    void progressCard.offsetWidth;
-
-    progressCard.classList.add("pop-in");
-    board.classList.add("pop-in");
+    focusArea.classList.remove("focus-pop-in");
+    void focusArea.offsetWidth;
+    focusArea.classList.add("focus-pop-in");
 
     // Start timer
     seconds = 0;
     gameStarted = true;
+
     updateTimer();
     startTimer();
+
 });
 
 // Start game with a random photo

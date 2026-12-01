@@ -1217,3 +1217,90 @@ body .victory-stat strong {
         transform: scale(1);
     }
 }
+
+
+/* =================================
+   FOCUS MODE
+================================= */
+
+/* Dark blurred background */
+body.focus-mode::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(15, 10, 25, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Center the progress card and puzzle */
+body.focus-mode .focus-game-area {
+    position: fixed;
+    z-index: 1000;
+
+    top: 50%;
+    left: 50%;
+
+    width: min(92vw, 460px);
+    max-height: 90dvh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+
+    overflow-y: auto;
+
+    transform: translate(-50%, -50%);
+    transform-origin: center;
+
+    animation: focusModeEnter 700ms
+        cubic-bezier(0.2, 1.2, 0.4, 1) both;
+}
+
+/* Progress card appearance */
+body.focus-mode .progress-card {
+    width: 100%;
+    margin: 0;
+    flex-shrink: 0;
+    box-shadow:
+        0 0 25px rgba(255, 159, 201, 0.15);
+}
+
+/* Puzzle board appearance */
+body.focus-mode .puzzle-board {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    flex-shrink: 0;
+    box-shadow:
+        0 0 35px rgba(255, 159, 201, 0.2);
+}
+
+/* Focus mode entrance animation */
+@keyframes focusModeEnter {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.78);
+    }
+
+    70% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.04);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* Small screens */
+@media (max-width: 480px) {
+    body.focus-mode .focus-game-area {
+        width: 94vw;
+        gap: 12px;
+        max-height: 94dvh;
+    }
+}
