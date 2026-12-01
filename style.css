@@ -1310,3 +1310,28 @@ body.focus-mode .puzzle-board {
     cursor: not-allowed;
     filter: grayscale(0.5);
 }
+
+
+/* Focus Mode Back Button */
+.exit-focus-btn {
+    align-self: flex-start;
+    background: #352943;
+    color: #ffacd0;
+    border: 1px solid #69465f;
+    border-radius: 20px;
+    padding: 9px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+}
+
+.exit-focus-btn:hover {
+    background: #49334f;
+    transform: translateX(-3px);
+}
+
+.exit-focus-btn:active {
+    transform: scale(0.95);
+}

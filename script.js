@@ -731,6 +731,17 @@ startPuzzleButton.addEventListener("click", () => {
 
 });
 
+
+const exitFocusButton = document.getElementById("exit-focus-btn");
+
+exitFocusButton.addEventListener("click", () => {
+
+    // Exit Focus Mode
+    document.body.classList.remove("focus-mode");
+
+});
+
+
 // Start game with a random photo
 currentPuzzleImage = getNextPuzzleImage();
 
