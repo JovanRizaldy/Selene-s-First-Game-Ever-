@@ -685,13 +685,24 @@ previewButton.addEventListener("click", () => {
 // Shuffle button
 shuffleButton.addEventListener("click", shufflePuzzle);
 
-// Start puzzle button
 startPuzzleButton.addEventListener("click", () => {
     puzzleCover.hidden = true;
 
+    // Trigger pop-in animations
+    const progressCard = document.querySelector(".progress-card");
+
+    progressCard.classList.remove("pop-in");
+    board.classList.remove("pop-in");
+
+    // Restart animation
+    void progressCard.offsetWidth;
+
+    progressCard.classList.add("pop-in");
+    board.classList.add("pop-in");
+
+    // Start timer
     seconds = 0;
     gameStarted = true;
-
     updateTimer();
     startTimer();
 });
