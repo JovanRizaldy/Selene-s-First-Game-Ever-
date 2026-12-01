@@ -592,3 +592,313 @@ header p {
 .game-buttons button {
     padding: 10px 12px;
 }
+
+
+
+/* =================================
+   LOVE SLIDING PUZZLE - DARK MODE
+================================= */
+
+/* Main background */
+body {
+    background: #15121f !important;
+    color: #f8eaf2 !important;
+}
+
+/* Main game container */
+.game-container {
+    background: transparent !important;
+    color: #f8eaf2 !important;
+}
+
+/* Header */
+header h1,
+header h2 {
+    color: #ff9fc9 !important;
+}
+
+header p {
+    color: #c9b8d1 !important;
+}
+
+/* Game information */
+.game-info,
+.game-info > div {
+    color: #f8eaf2 !important;
+}
+
+.game-info span,
+.game-info p {
+    color: #c9b8d1 !important;
+}
+
+/* Rewards */
+.reward-card {
+    background: #292238 !important;
+    border: 1px solid #49334f !important;
+}
+
+.reward-card span {
+    color: #c9b8d1 !important;
+}
+
+.reward-card strong {
+    color: #ff9fc9 !important;
+}
+
+/* Puzzle board */
+.puzzle-board {
+    background: #292238 !important;
+    border-color: #49334f !important;
+}
+
+/* Puzzle tiles - preserve their photo backgrounds */
+.tile {
+    border-color: #15121f !important;
+}
+
+/* Empty puzzle space */
+.empty {
+    background: #292238 !important;
+}
+
+/* Game buttons */
+button {
+    background: #d96b9b;
+    color: #ffffff;
+    border: 1px solid #f18bb8;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+    background: #ed83af;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* Puzzle cover */
+.puzzle-cover {
+    background: linear-gradient(
+        145deg,
+        rgba(35, 25, 52, 0.98),
+        rgba(75, 38, 75, 0.98)
+    ) !important;
+}
+
+.cover-content {
+    color: #ffffff !important;
+}
+
+.cover-content h2 {
+    color: #ffacd0 !important;
+}
+
+.cover-content p {
+    color: #ead8e9 !important;
+}
+
+/* Victory popup */
+.victory-modal {
+    background: rgba(8, 5, 15, 0.82) !important;
+}
+
+.victory-content {
+    background: #251e34 !important;
+    color: #f8eaf2 !important;
+    border: 1px solid #59415f;
+}
+
+.victory-content h2 {
+    color: #ff9fc9 !important;
+}
+
+.victory-content p {
+    color: #e4d2e8 !important;
+}
+
+.victory-divider {
+    background: #59415f !important;
+}
+
+.rating-title,
+.rating-description {
+    color: #ffacd0 !important;
+}
+
+.victory-stat {
+    background: #352943 !important;
+    color: #f8eaf2 !important;
+}
+
+.victory-stat span {
+    color: #c9b8d1 !important;
+}
+
+.victory-stat strong {
+    color: #ffacd0 !important;
+}
+
+/* Footer */
+footer {
+    color: #c9b8d1 !important;
+}
+
+footer p {
+    color: #c9b8d1 !important;
+}
+
+/* Links */
+a {
+    color: #ffacd0;
+}
+
+/* Selection highlight */
+::selection {
+    background: #d96b9b;
+    color: white;
+}
+
+
+/* =================================
+   THEME TOGGLE BUTTON
+================================= */
+
+.theme-toggle {
+    display: block;
+    margin: 0 auto 15px;
+    padding: 10px 18px;
+    border: 1px solid #e8a2bd;
+    border-radius: 25px;
+    background: #fff0f5;
+    color: #a84f78;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+/* =================================
+   DARK MODE
+================================= */
+
+body.dark-mode {
+    background: #15121f !important;
+    color: #f8eaf2 !important;
+}
+
+body.dark-mode .game-container {
+    background: transparent !important;
+    color: #f8eaf2 !important;
+}
+
+body.dark-mode header h1,
+body.dark-mode header h2 {
+    color: #ff9fc9 !important;
+}
+
+body.dark-mode header p,
+body.dark-mode footer,
+body.dark-mode footer p {
+    color: #c9b8d1 !important;
+}
+
+body.dark-mode .game-info,
+body.dark-mode .game-info span,
+body.dark-mode .game-info p {
+    color: #f8eaf2 !important;
+}
+
+body.dark-mode .reward-card {
+    background: #292238 !important;
+    border: 1px solid #49334f !important;
+}
+
+body.dark-mode .reward-card span {
+    color: #c9b8d1 !important;
+}
+
+body.dark-mode .reward-card strong {
+    color: #ff9fc9 !important;
+}
+
+body.dark-mode .puzzle-board {
+    background: #292238 !important;
+    border-color: #49334f !important;
+}
+
+body.dark-mode .tile {
+    border-color: #15121f !important;
+}
+
+body.dark-mode .empty {
+    background: #292238 !important;
+}
+
+body.dark-mode .theme-toggle {
+    background: #352943;
+    color: #ffacd0;
+    border-color: #75516e;
+}
+
+body.dark-mode .game-buttons button {
+    background: #d96b9b;
+    color: white;
+    border-color: #f18bb8;
+}
+
+body.dark-mode .puzzle-cover {
+    background: linear-gradient(
+        145deg,
+        rgba(35, 25, 52, 0.98),
+        rgba(75, 38, 75, 0.98)
+    ) !important;
+}
+
+body.dark-mode .cover-content {
+    color: white !important;
+}
+
+body.dark-mode .cover-content h2 {
+    color: #ffacd0 !important;
+}
+
+body.dark-mode .cover-content p {
+    color: #ead8e9 !important;
+}
+
+body.dark-mode .victory-modal {
+    background: rgba(8, 5, 15, 0.82) !important;
+}
+
+body.dark-mode .victory-content {
+    background: #251e34 !important;
+    color: #f8eaf2 !important;
+    border-color: #59415f !important;
+}
+
+body.dark-mode .victory-content h2 {
+    color: #ff9fc9 !important;
+}
+
+body.dark-mode .victory-content p {
+    color: #e4d2e8 !important;
+}
+
+body.dark-mode .victory-divider {
+    background: #59415f !important;
+}
+
+body.dark-mode .victory-stat {
+    background: #352943 !important;
+    color: #f8eaf2 !important;
+}
+
+body.dark-mode .victory-stat span {
+    color: #c9b8d1 !important;
+}
+
+body.dark-mode .victory-stat strong {
+    color: #ffacd0 !important;
+}
