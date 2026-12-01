@@ -76,13 +76,13 @@ function updateThemeButton() {
     }
 }
 
-// Load saved theme
+// Load saved theme (Dark Mode is the default)
 const savedTheme = localStorage.getItem("seleneTheme");
 
-if (savedTheme === "dark") {
-    document.body.classList.add("dark-mode");
-} else {
+if (savedTheme === "light") {
     document.body.classList.remove("dark-mode");
+} else {
+    document.body.classList.add("dark-mode");
 }
 
 updateThemeButton();
