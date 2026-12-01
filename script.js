@@ -348,17 +348,24 @@ const isCorrectPlacement =
 
     // Check if puzzle is solved
     if (checkWin()) {
-    
+
         puzzleCompleted = true;
-    
+
         stopTimer();
-    
-        // Show victory popup after tile animation
+
+        // Start puzzle completion celebration
+        board.classList.add("puzzle-complete");
+
+        // Show victory popup after celebration
         setTimeout(() => {
+
+            board.classList.remove("puzzle-complete");
+
             showVictoryPopup();
-        }, 250);
+
+        }, 700);
     }
-     
+
     }, ANIMATION_DURATION + 30);
 }
 
@@ -401,6 +408,9 @@ function shufflePuzzle() {
 
         previousEmptyIndex = emptyIndex;
     }
+
+    // Remove previous completion animation
+    board.classList.remove("puzzle-complete");
 
     // Reset game information
     moves = 0;

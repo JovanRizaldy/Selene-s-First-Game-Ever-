@@ -1074,3 +1074,61 @@ body .victory-stat strong {
         box-shadow: 0 0 0 rgba(255, 159, 201, 0);
     }
 }
+
+/* =================================
+   PUZZLE COMPLETION CELEBRATION
+================================= */
+
+.puzzle-board.puzzle-complete {
+    animation: boardCelebration 650ms ease-in-out;
+    z-index: 2;
+}
+
+@keyframes boardCelebration {
+    0% {
+        box-shadow: 0 0 0 rgba(255, 159, 201, 0);
+    }
+
+    35% {
+        box-shadow:
+            0 0 18px 8px rgba(255, 159, 201, 0.8),
+            0 0 35px rgba(255, 105, 170, 0.5);
+    }
+
+    70% {
+        box-shadow:
+            0 0 25px 10px rgba(255, 159, 201, 0.9),
+            0 0 45px rgba(255, 105, 170, 0.6);
+    }
+
+    100% {
+        box-shadow: 0 0 0 rgba(255, 159, 201, 0);
+    }
+}
+
+/* Make all puzzle tiles celebrate together */
+.puzzle-board.puzzle-complete .puzzle-tile:not(.empty) {
+    animation: tileCelebration 550ms ease-in-out;
+}
+
+@keyframes tileCelebration {
+    0% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+
+    40% {
+        transform: scale(1.06);
+        filter: brightness(1.5);
+    }
+
+    70% {
+        transform: scale(0.97);
+        filter: brightness(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+}
