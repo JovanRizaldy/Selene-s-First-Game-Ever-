@@ -356,3 +356,30 @@ footer {
         transform: scale(1);
     }
 }
+
+/* Player Rewards */
+.player-rewards {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.reward-card {
+    flex: 1;
+    background: #fff0f5;
+    padding: 12px 8px;
+    border-radius: 15px;
+}
+
+.reward-card span {
+    display: block;
+    font-size: 12px;
+    color: #bb8b9e;
+    margin-bottom: 6px;
+}
+
+.reward-card strong {
+    font-size: 21px;
+    color: #e879a0;
+}
