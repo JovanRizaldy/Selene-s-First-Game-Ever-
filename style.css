@@ -1312,26 +1312,40 @@ body.focus-mode .puzzle-board {
 }
 
 
-/* Focus Mode Back Button */
+/* Hide Back button in normal mode */
 .exit-focus-btn {
+    display: none;
+}
+
+/* Show Back button only in Focus Mode */
+body.focus-mode #focus-game-area .exit-focus-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
     align-self: flex-start;
+
+    position: relative;
+    z-index: 10001;
+
     background: #352943;
     color: #ffacd0;
     border: 1px solid #69465f;
     border-radius: 20px;
     padding: 9px 18px;
+
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
+    pointer-events: auto;
+
     transition: all 0.2s ease;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
 }
 
-.exit-focus-btn:hover {
+body.focus-mode #focus-game-area .exit-focus-btn:hover {
     background: #49334f;
     transform: translateX(-3px);
 }
 
-.exit-focus-btn:active {
+body.focus-mode #focus-game-area .exit-focus-btn:active {
     transform: scale(0.95);
 }
