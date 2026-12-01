@@ -470,7 +470,7 @@ function showVictoryPopup() {
 
     // Display rating description
     victoryRatingText.textContent =
-        stars + " out of 3 stars!";
+        stars + " dari bintang 3!";
 
     // Display game statistics
     victoryMoves.textContent = moves;
@@ -494,7 +494,7 @@ function showVictoryPopup() {
     } else {
 
         victoryMessage.textContent =
-            "Good try, honey! Coba lagi untuk mendapatkan 3 bintang! 💕";
+            "Lumayan, honeyy! Coba lagi yuk sampe dapet 3 bintang! 💕";
     }
 
     // Show popup
