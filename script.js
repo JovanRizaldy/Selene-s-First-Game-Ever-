@@ -461,18 +461,17 @@ function showVictoryPopup() {
 
     // Award points and tokens
     const earnedTokens = awardPuzzlePoints(stars);
-    completedPuzzleImage.src = new URL(
-        currentPuzzleImage,
-        document.baseURI
-    ).href;
+
+    // Display completed puzzle photo
+    completedPuzzleImage.src = currentPuzzleImage;
 
     // Display earned stars
     victoryStars.textContent = "⭐".repeat(stars);
 
     // Display rating description
     victoryRatingText.textContent =
-    "Bintang " +
-    stars + " dari 3!";
+        "Bintang " +
+        stars + " dari 3!";
 
     // Display game statistics
     victoryMoves.textContent = moves;
@@ -502,6 +501,7 @@ function showVictoryPopup() {
     // Show popup
     victoryModal.hidden = false;
 }
+
 
 // Check whether puzzle is solved
 function checkWin() {
