@@ -902,3 +902,26 @@ body .victory-stat span {
 body .victory-stat strong {
     color: #ffacd0 !important;
 }
+
+/* Fix Move Counter and Timer in Dark Mode */
+
+.game-info > div {
+    background: #292238 !important;
+    color: #f8eaf2 !important;
+    border: 1px solid #49334f !important;
+    border-radius: 15px;
+    box-shadow: none !important;
+}
+
+.game-info span,
+.game-info strong,
+.game-info p {
+    color: #f8eaf2 !important;
+}
+
+/* Highlight the counter values */
+#moves,
+#timer {
+    color: #ff9fc9 !important;
+}
+
