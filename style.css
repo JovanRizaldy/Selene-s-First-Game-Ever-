@@ -1003,3 +1003,44 @@ body .victory-stat strong {
     font-size: 21px;
     font-weight: 700;
 }
+
+
+/* =================================
+   COMPACT PROGRESS STATISTICS
+================================= */
+
+.progress-stats {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.progress-stat {
+    display: flex !important;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: transparent !important;
+    padding: 4px 0 !important;
+    border-radius: 0 !important;
+    flex: 1;
+}
+
+.progress-stat span {
+    display: inline !important;
+    color: #c9b8d1 !important;
+    font-size: 10px !important;
+    margin: 0 !important;
+    white-space: nowrap;
+}
+
+.progress-stat strong {
+    display: inline !important;
+    color: #ff9fc9 !important;
+    font-size: 15px !important;
+    margin: 0 !important;
+    white-space: nowrap;
+}
