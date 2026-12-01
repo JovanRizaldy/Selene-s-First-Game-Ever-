@@ -57,6 +57,37 @@ const victoryMoves = document.getElementById("victory-moves");
 const victoryTime = document.getElementById("victory-time");
 const playAgainButton = document.getElementById("play-again-btn");
 
+// Player reward system
+const POINTS_PER_3_STAR_PUZZLE = 5;
+const POINTS_PER_TOKEN = 100;
+
+// Load saved progress
+let totalPoints = Math.max(
+    0,
+    Number(localStorage.getItem("seleneTotalPoints")) || 0
+);
+
+let gachaTokens = Math.max(
+    0,
+    Number(localStorage.getItem("seleneGachaTokens")) || 0
+);
+
+// Reward display elements
+const totalPointsDisplay = document.getElementById("total-points");
+const gachaTokensDisplay = document.getElementById("gacha-tokens");
+
+// Update reward displays
+function updateRewards() {
+    totalPointsDisplay.textContent = totalPoints;
+    gachaTokensDisplay.textContent = gachaTokens;
+}
+
+// Save reward progress
+function saveRewards() {
+    localStorage.setItem("seleneTotalPoints", totalPoints);
+    localStorage.setItem("seleneGachaTokens", gachaTokens);
+}
+
  // Select a random photo without repeating
 function getNextPuzzleImage() {
 
@@ -385,10 +416,52 @@ function calculateStars() {
     return 1;
 }
 
+// Award points after completing a puzzle
+function awardPuzzlePoints(stars) {
+
+    // Only 3-star puzzles earn points
+    if (stars !== 3) {
+        return 0;
+    }
+
+    // Calculate token milestones before adding points
+    const previousMilestone = Math.floor(
+        totalPoints / POINTS_PER_TOKEN
+    );
+
+    // Award 5 points
+    totalPoints += POINTS_PER_3_STAR_PUZZLE;
+
+    // Calculate token milestones after adding points
+    const newMilestone = Math.floor(
+        totalPoints / POINTS_PER_TOKEN
+    );
+
+    // Award tokens for newly reached milestones
+    const earnedTokens = newMilestone - previousMilestone;
+
+    if (earnedTokens > 0) {
+        gachaTokens += earnedTokens;
+    }
+
+    // Save progress
+    saveRewards();
+
+    // Update screen
+    updateRewards();
+
+    return earnedTokens;
+}
+
+// Show victory popup
+
 // Show victory popup
 function showVictoryPopup() {
 
     const stars = calculateStars();
+
+    // Award points and tokens
+    const earnedTokens = awardPuzzlePoints(stars);
 
     // Display earned stars
     victoryStars.textContent = "⭐".repeat(stars);
@@ -400,6 +473,27 @@ function showVictoryPopup() {
     // Display game statistics
     victoryMoves.textContent = moves;
     victoryTime.textContent = formatTime(seconds);
+
+    // Update personalized reward message
+    const victoryMessage = document.querySelector(".victory-message");
+
+    if (stars === 3) {
+
+        victoryMessage.textContent =
+            "Keren bangettttt honey! Kamu mendapatkan +5 points! 💗";
+
+        if (earnedTokens > 0) {
+            victoryMessage.textContent +=
+                " 🎉 Kamu juga mendapatkan " +
+                earnedTokens +
+                " Gacha Token!";
+        }
+
+    } else {
+
+        victoryMessage.textContent =
+            "Good try, honey! Coba lagi untuk mendapatkan 3 bintang! 💕";
+    }
 
     // Show popup
     victoryModal.hidden = false;
@@ -426,6 +520,9 @@ shuffleButton.addEventListener("click", shufflePuzzle);
 
 // Start game with a random photo
 currentPuzzleImage = getNextPuzzleImage();
+
+// Load saved reward information
+updateRewards();
 
 // Play Again button
 playAgainButton.addEventListener("click", () => {
