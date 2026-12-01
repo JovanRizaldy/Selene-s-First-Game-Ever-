@@ -502,20 +502,27 @@ function calculateStars() {
 }
 
 // Award points after completing a puzzle
-function awardPuzzlePoints(stars) {
 
-    // Only 3-star puzzles earn points
-    if (stars !== 3) {
-        return 0;
-    }
+function awardPuzzlePoints(stars) {
 
     // Calculate token milestones before adding points
     const previousMilestone = Math.floor(
         totalPoints / POINTS_PER_TOKEN
     );
 
-    // Award 5 points
-    totalPoints += POINTS_PER_3_STAR_PUZZLE;
+    let earnedPoints = 0;
+
+    // Award points based on star rating
+    if (stars === 3) {
+        earnedPoints = 7;
+    } else if (stars === 2) {
+        earnedPoints = 3;
+    } else if (stars === 1) {
+        earnedPoints = 1;
+    }
+
+    // Add earned points
+    totalPoints += earnedPoints;
 
     // Calculate token milestones after adding points
     const newMilestone = Math.floor(
@@ -535,7 +542,10 @@ function awardPuzzlePoints(stars) {
     // Update screen
     updateRewards();
 
-    return earnedTokens;
+    return {
+        earnedPoints: earnedPoints,
+        earnedTokens: earnedTokens
+    };
 }
 
 /* =================================
@@ -602,7 +612,9 @@ function showVictoryPopup() {
     const stars = calculateStars();
 
     // Award points and tokens
-    const earnedTokens = awardPuzzlePoints(stars);
+    const rewards = awardPuzzlePoints(stars);
+    const earnedPoints = rewards.earnedPoints;
+    const earnedTokens = rewards.earnedTokens;
 
     // Display completed puzzle photo
     completedPuzzleImage.src = currentPuzzleImage;
@@ -619,25 +631,34 @@ function showVictoryPopup() {
     victoryMoves.textContent = moves;
     victoryTime.textContent = formatTime(seconds);
 
+   
     // Update personalized reward message
     const victoryMessage = document.querySelector(".victory-message");
 
     if (stars === 3) {
 
         victoryMessage.textContent =
-            "Keren bangettttt honey! Kamu mendapatkan +5 points! 💗";
+            "Keren bangettttt honey! Kamu dapet +" +
+            earnedPoints + " point!! 💗";
 
-        if (earnedTokens > 0) {
-            victoryMessage.textContent +=
-                " 🎉 Kamu juga mendapatkan " +
-                earnedTokens +
-                " Gacha Token!";
-        }
+    } else if (stars === 2) {
+
+        victoryMessage.textContent =
+            "Yayyyyy good job, honey! Kamu dapet +" +
+            earnedPoints + " point! 💕";
 
     } else {
 
         victoryMessage.textContent =
-            "Lumayan, honeyy! Coba lagi yuk sampe dapet 3 bintang! 💕";
+            "Not bad, honeyy! Kamu tetep dapet +" +
+            earnedPoints + " point kok! 💖";
+    }
+
+    if (earnedTokens > 0) {
+        victoryMessage.textContent +=
+            " 🎉 Kamu juga dapet " +
+            earnedTokens +
+            " Token Gacha, good luck!!!";
     }
 
     // Show popup
