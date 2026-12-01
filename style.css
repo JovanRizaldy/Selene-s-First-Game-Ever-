@@ -484,3 +484,15 @@ footer {
         transform: scale(1.15);
     }
 }
+
+.completed-puzzle-image {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 15px;
+    margin: 15px auto 20px;
+    box-shadow: 0 5px 15px rgba(220, 130, 165, 0.2);
+    animation: popupAppear 0.5s ease;
+}

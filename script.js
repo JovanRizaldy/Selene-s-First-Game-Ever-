@@ -56,6 +56,9 @@ const startPuzzleButton = document.getElementById("start-puzzle-btn");
 // Victory popup elements
 const victoryModal = document.getElementById("victory-modal");
 const victoryStars = document.getElementById("victory-stars");
+const completedPuzzleImage = document.getElementById(
+    "completed-puzzle-image"
+);
 const victoryRatingText = document.getElementById("victory-rating-text");
 const victoryMoves = document.getElementById("victory-moves");
 const victoryTime = document.getElementById("victory-time");
@@ -458,6 +461,7 @@ function showVictoryPopup() {
 
     // Award points and tokens
     const earnedTokens = awardPuzzlePoints(stars);
+    completedPuzzleImage.src = currentPuzzleImage;
 
     // Display earned stars
     victoryStars.textContent = "⭐".repeat(stars);
