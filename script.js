@@ -62,6 +62,11 @@ let emptyElement = null;
 const board = document.getElementById("puzzle-board");
 const movesDisplay = document.getElementById("moves");
 const timerDisplay = document.getElementById("timer");
+
+// Puzzle Progress Elements
+const progressCount = document.getElementById("progress-count");
+const progressFill = document.getElementById("progress-fill");
+
 const shuffleButton = document.getElementById("shuffle-btn");
 const previewButton = document.getElementById("preview-btn");
 
@@ -302,6 +307,7 @@ function moveTile(index) {
 
     moves++;
     updateMoves();
+    updateProgress();
 
     // Start animation
     isAnimating = true;
@@ -379,12 +385,35 @@ function shufflePuzzle() {
     stopTimer();
     updateMoves();
     updateTimer();
+    updateProgress();
     renderBoard();
 }
 
 // Update move counter
 function updateMoves() {
     movesDisplay.textContent = moves;
+}
+
+// Update Puzzle Progress
+function updateProgress() {
+
+    let correctTiles = 0;
+
+    // Count numbered tiles in their correct positions
+    for (let i = 0; i < SIZE * SIZE - 1; i++) {
+
+        if (tiles[i] === i + 1) {
+            correctTiles++;
+        }
+
+    }
+
+    // Calculate progress percentage
+    const percentage = (correctTiles / 8) * 100;
+
+    // Update progress display
+    progressCount.textContent = correctTiles + " / 8";
+    progressFill.style.width = percentage + "%";
 }
 
 // Format time as MM:SS
