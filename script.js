@@ -7,8 +7,8 @@ const EMPTY = 0;
 
  // Puzzle photo collection
 const PUZZLE_IMAGES = [
-    "seleneGame (1).jpeg",
-    "seleneGame (2).jpeg"
+    "photo0.jpg",
+    "photo1.jpg"
 ];
 
 // Photo rotation state
