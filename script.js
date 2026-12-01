@@ -65,41 +65,6 @@ const timerDisplay = document.getElementById("timer");
 const shuffleButton = document.getElementById("shuffle-btn");
 const previewButton = document.getElementById("preview-btn");
 
-// Theme toggle
-const themeToggleButton = document.getElementById("theme-toggle");
-
-function updateThemeButton() {
-    if (document.body.classList.contains("dark-mode")) {
-        themeToggleButton.textContent = "☀️ Light Mode";
-    } else {
-        themeToggleButton.textContent = "🌙 Dark Mode";
-    }
-}
-
-// Load saved theme (Dark Mode is the default)
-const savedTheme = localStorage.getItem("seleneTheme");
-
-if (savedTheme === "light") {
-    document.body.classList.remove("dark-mode");
-} else {
-    document.body.classList.add("dark-mode");
-}
-
-updateThemeButton();
-
-// Switch themes when clicked
-themeToggleButton.addEventListener("click", () => {
-    document.body.classList.toggle("dark-mode");
-
-    const currentTheme = document.body.classList.contains("dark-mode")
-        ? "dark"
-        : "light";
-
-    localStorage.setItem("seleneTheme", currentTheme);
-
-    updateThemeButton();
-});
-
 // Puzzle start cover elements
 const puzzleCover = document.getElementById("puzzle-cover");
 const startPuzzleButton = document.getElementById("start-puzzle-btn");

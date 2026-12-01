@@ -783,72 +783,72 @@ a {
    DARK MODE
 ================================= */
 
-body.dark-mode {
+body {
     background: #15121f !important;
     color: #f8eaf2 !important;
 }
 
-body.dark-mode .game-container {
+body .game-container {
     background: transparent !important;
     color: #f8eaf2 !important;
 }
 
-body.dark-mode header h1,
-body.dark-mode header h2 {
+body header h1,
+body header h2 {
     color: #ff9fc9 !important;
 }
 
-body.dark-mode header p,
-body.dark-mode footer,
-body.dark-mode footer p {
+body header p,
+body footer,
+body footer p {
     color: #c9b8d1 !important;
 }
 
-body.dark-mode .game-info,
-body.dark-mode .game-info span,
-body.dark-mode .game-info p {
+body .game-info,
+body .game-info span,
+body .game-info p {
     color: #f8eaf2 !important;
 }
 
-body.dark-mode .reward-card {
+body .reward-card {
     background: #292238 !important;
     border: 1px solid #49334f !important;
 }
 
-body.dark-mode .reward-card span {
+body .reward-card span {
     color: #c9b8d1 !important;
 }
 
-body.dark-mode .reward-card strong {
+body .reward-card strong {
     color: #ff9fc9 !important;
 }
 
-body.dark-mode .puzzle-board {
+body .puzzle-board {
     background: #292238 !important;
     border-color: #49334f !important;
 }
 
-body.dark-mode .tile {
+body .tile {
     border-color: #15121f !important;
 }
 
-body.dark-mode .empty {
+body .empty {
     background: #292238 !important;
 }
 
-body.dark-mode .theme-toggle {
+body .theme-toggle {
     background: #352943;
     color: #ffacd0;
     border-color: #75516e;
 }
 
-body.dark-mode .game-buttons button {
+body .game-buttons button {
     background: #d96b9b;
     color: white;
     border-color: #f18bb8;
 }
 
-body.dark-mode .puzzle-cover {
+body .puzzle-cover {
     background: linear-gradient(
         145deg,
         rgba(35, 25, 52, 0.98),
@@ -856,49 +856,49 @@ body.dark-mode .puzzle-cover {
     ) !important;
 }
 
-body.dark-mode .cover-content {
+body .cover-content {
     color: white !important;
 }
 
-body.dark-mode .cover-content h2 {
+body .cover-content h2 {
     color: #ffacd0 !important;
 }
 
-body.dark-mode .cover-content p {
+body .cover-content p {
     color: #ead8e9 !important;
 }
 
-body.dark-mode .victory-modal {
+body .victory-modal {
     background: rgba(8, 5, 15, 0.82) !important;
 }
 
-body.dark-mode .victory-content {
+body .victory-content {
     background: #251e34 !important;
     color: #f8eaf2 !important;
     border-color: #59415f !important;
 }
 
-body.dark-mode .victory-content h2 {
+body .victory-content h2 {
     color: #ff9fc9 !important;
 }
 
-body.dark-mode .victory-content p {
+body .victory-content p {
     color: #e4d2e8 !important;
 }
 
-body.dark-mode .victory-divider {
+body .victory-divider {
     background: #59415f !important;
 }
 
-body.dark-mode .victory-stat {
+body .victory-stat {
     background: #352943 !important;
     color: #f8eaf2 !important;
 }
 
-body.dark-mode .victory-stat span {
+body .victory-stat span {
     color: #c9b8d1 !important;
 }
 
-body.dark-mode .victory-stat strong {
+body .victory-stat strong {
     color: #ffacd0 !important;
 }
