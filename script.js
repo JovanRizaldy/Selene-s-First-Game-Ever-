@@ -778,7 +778,6 @@ startPuzzleButton.addEventListener("click", () => {
     focusArea.classList.add("focus-pop-in");
 
     // Start timer
-    seconds = 0;
     updateTimer();
     startTimer();
 
