@@ -1428,12 +1428,12 @@ body.focus-mode .puzzle-status-card {
     display: flex;
 }
 
-/* Hide Shuffle and Preview buttons by default */
-.game-controls {
-    display: none;
+/* Hide Shuffle and Preview buttons outside Focus Mode */
+body:not(.focus-mode) .game-controls {
+    display: none !important;
 }
 
-/* Show buttons only during Focus Mode */
+/* Show Shuffle and Preview buttons only in Focus Mode */
 body.focus-mode .game-controls {
-    display: flex;
+    display: flex !important;
 }
