@@ -1398,3 +1398,22 @@ body.focus-mode #focus-game-area .exit-focus-btn:active {
 body.focus-mode .progress-card {
     display: none;
 }
+
+.token-owned {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.token-owned span {
+    color: #D7B8E8;
+    font-size: 13px;
+}
+
+.token-owned strong {
+    color: #FF8FB8;
+    font-size: 18px;
+}

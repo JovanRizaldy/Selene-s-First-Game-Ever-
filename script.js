@@ -109,7 +109,13 @@ const gachaTokensDisplay = document.getElementById("gacha-tokens");
 // Update reward displays
 function updateRewards() {
 
-    // Refresh Gacha Token progress
+    const gachaTokensDisplay =
+        document.getElementById("gacha-tokens");
+
+    if (gachaTokensDisplay) {
+        gachaTokensDisplay.textContent = gachaTokens;
+    }
+
     updateProgress();
 }
 
