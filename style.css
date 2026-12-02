@@ -1437,3 +1437,15 @@ body:not(.focus-mode) .game-controls {
 body.focus-mode .game-controls {
     display: flex !important;
 }
+
+/* Reduce empty space above the game on mobile */
+@media (max-width: 768px) {
+    body {
+        align-items: flex-start;
+    }
+
+    .game-container {
+        margin-top: 12px;
+        margin-bottom: 12px;
+    }
+}
