@@ -823,9 +823,7 @@ playAgainButton.addEventListener("click", () => {
     // Stop the previous game
     gameStarted = false;
 
-    // Start a new shuffled puzzle
-    // shufflePuzzle() will detect puzzleCompleted
-    // and automatically select a new photo and reset shuffle allowance
-    shufflePuzzle();
+    // Generate a new shuffled puzzle
+    shufflePuzzle(true);
 
 });
