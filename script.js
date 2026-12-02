@@ -827,3 +827,28 @@ playAgainButton.addEventListener("click", () => {
     shufflePuzzle(true);
 
 });
+
+// =================================
+// TAP / CLICK SPECIAL EFFECT
+// =================================
+
+document.addEventListener("pointerdown", (event) => {
+
+    // Create effect element
+    const effect = document.createElement("div");
+
+    effect.classList.add("tap-effect");
+
+    // Position effect at pointer location
+    effect.style.left = `${event.clientX}px`;
+    effect.style.top = `${event.clientY}px`;
+
+    // Add to page
+    document.body.appendChild(effect);
+
+    // Remove after animation
+    effect.addEventListener("animationend", () => {
+        effect.remove();
+    }, { once: true });
+
+});
