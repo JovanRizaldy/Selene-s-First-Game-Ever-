@@ -1587,8 +1587,9 @@ body:not(.focus-mode) .game-container::after {
     position: fixed;
 
     /* Move moon away from the title */
-    top: 4%;
-    right: 5%;
+    top: auto;
+    bottom: 12%;
+    right: 7%;
 
     width: 58px;
     height: 58px;
