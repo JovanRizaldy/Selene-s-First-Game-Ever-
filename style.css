@@ -1361,29 +1361,40 @@ body.focus-mode #focus-game-area .exit-focus-btn:active {
     gap: 12px;
 
     width: 100%;
-    padding: 14px 18px;
+    padding: 16px 18px;
 
-    background: white;
-    border-radius: 16px;
+    background: #30243D;
+    border: 1px solid #51375F;
+    border-radius: 18px;
 
     box-sizing: border-box;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.18);
 }
 
 .puzzle-status-card .progress-stat {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    align-items: center;
+    gap: 6px;
 
     flex: 1;
     text-align: center;
 }
 
 .puzzle-status-card .progress-stat span {
+    color: #D7B8E8;
     font-size: 13px;
 }
 
 .puzzle-status-card .progress-stat strong {
-    font-size: 20px;
-    color: #e879a9;
+    font-size: 21px;
+    color: #FF8FB8;
+}
+
+/* =================================
+   HIDE GACHA PROGRESS IN FOCUS MODE
+================================= */
+
+body.focus-mode .progress-card {
+    display: none;
 }
