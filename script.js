@@ -819,7 +819,14 @@ playAgainButton.addEventListener("click", () => {
     // Close victory popup
     victoryModal.hidden = true;
 
+    // Prepare a new puzzle
+    gameStarted = false;
+    puzzleCompleted = false;
+
     // Start a new puzzle
     shufflePuzzle();
+
+    // Show the Start button again
+    puzzleCover.hidden = false;
 
 });
