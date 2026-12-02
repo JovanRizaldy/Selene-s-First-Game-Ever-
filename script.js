@@ -102,6 +102,36 @@ let gachaTokens = Math.max(
     Number(localStorage.getItem("seleneGachaTokens")) || 0
 );
 
+// =================================
+// LOVE ROULETTE REWARDS
+// =================================
+
+const ROULETTE_REWARDS = [
+    { name: "Miruku", rarity: "C", chance: 12 },
+    { name: "Cadbury", rarity: "C", chance: 12 },
+    { name: "Silverqueen", rarity: "C", chance: 10 },
+    { name: "Matcha", rarity: "C", chance: 10 },
+
+    { name: "Nobar Discord", rarity: "R", chance: 10 },
+    { name: "Request Cover Lagu", rarity: "R", chance: 10 },
+    { name: "Makan Siang Date", rarity: "R", chance: 9 },
+
+    { name: "Tiket Jemput", rarity: "E", chance: 7 },
+    { name: "Nongki Cantik", rarity: "E", chance: 6 },
+    { name: "Matching Bracelets", rarity: "E", chance: 6 },
+
+    { name: "Plushie", rarity: "L", chance: 4 },
+    { name: "Mystery Gift Box", rarity: "L", chance: 4 }
+];
+
+// Rarity colors
+const ROULETTE_COLORS = {
+    C: "#f5b6cc",
+    R: "#a9d5f5",
+    E: "#c7a5ed",
+    L: "#f5d47c"
+};
+
 // Reward display elements
 const totalPointsDisplay = document.getElementById("total-points");
 const gachaTokensDisplay = document.getElementById("gacha-tokens");
@@ -117,6 +147,68 @@ function updateRewards() {
     }
 
     updateProgress();
+}
+
+// =================================
+// RENDER LOVE ROULETTE WHEEL
+// =================================
+
+function renderRouletteWheel() {
+
+    const wheel = document.getElementById("roulette-wheel");
+
+    if (!wheel) return;
+
+    let currentAngle = 0;
+    const gradientSections = [];
+
+    // Remove previous reward labels
+    wheel.querySelectorAll(".roulette-reward-label")
+        .forEach(label => label.remove());
+
+    ROULETTE_REWARDS.forEach(reward => {
+
+        const sliceAngle = reward.chance * 3.6;
+
+        const startAngle = currentAngle;
+        const endAngle = currentAngle + sliceAngle;
+
+        // Add wheel background section
+        gradientSections.push(
+            `${ROULETTE_COLORS[reward.rarity]} ${startAngle}deg ${endAngle}deg`
+        );
+
+        // Calculate label position
+        const middleAngle = startAngle + sliceAngle / 2;
+
+        const label = document.createElement("div");
+
+        label.classList.add("roulette-reward-label");
+
+        label.innerHTML = `
+            <strong>${reward.name}</strong>
+            <span>${reward.chance}%</span>
+        `;
+
+        label.style.transform = `
+            translate(-50%, -50%)
+            rotate(${middleAngle}deg)
+            translateY(-105px)
+            rotate(${-middleAngle}deg)
+        `;
+
+        wheel.appendChild(label);
+
+        currentAngle = endAngle;
+    });
+
+    // Apply weighted wheel sections
+    wheel.style.background = `
+        conic-gradient(
+            from 0deg,
+            ${gradientSections.join(",")}
+        )
+    `;
 }
 
 // Save reward progress
@@ -813,8 +905,10 @@ shufflePuzzle(true);
 // Load saved reward progress into the progress bar
 updateRewards();
 
-// Play Again button
+// Initialize Love Roulette
+renderRouletteWheel();
 
+// Play Again button
 playAgainButton.addEventListener("click", () => {
 
     // Close victory popup
