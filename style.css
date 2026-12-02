@@ -1630,57 +1630,132 @@ body:not(.focus-mode)::before {
     animation: shootingStar 12s linear infinite;
 }
 
+
+/* =================================
+   DREAMY AURORA BACKGROUND
+   MAIN MENU ONLY
+================================= */
+
+/* Base background */
+body:not(.focus-mode) {
+    background:
+        radial-gradient(
+            ellipse at 15% 20%,
+            rgba(126, 75, 190, 0.20),
+            transparent 48%
+        ),
+        radial-gradient(
+            ellipse at 85% 65%,
+            rgba(225, 115, 180, 0.16),
+            transparent 48%
+        ),
+        radial-gradient(
+            ellipse at 45% 100%,
+            rgba(85, 105, 190, 0.16),
+            transparent 50%
+        ),
+        #15121f !important;
+
+    position: relative;
+    isolation: isolate;
+}
+
+/* Keep game content above the background */
+body:not(.focus-mode) .game-container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Moving aurora waves */
+body:not(.focus-mode)::before {
+    content: "";
+    position: fixed;
+    inset: -25%;
+    z-index: 0;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 25% 35%,
+            rgba(155, 100, 230, 0.22),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 70% 40%,
+            rgba(255, 145, 205, 0.18),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 50% 75%,
+            rgba(100, 145, 220, 0.16),
+            transparent 45%
+        );
+
+    filter: blur(35px);
+    opacity: 0.85;
+
+    animation: auroraWaves 18s ease-in-out infinite alternate;
+}
+
+/* Glowing crescent moon */
+body:not(.focus-mode)::after {
+    content: "";
+    position: fixed;
+    top: 9%;
+    right: 9%;
+    z-index: 0;
+    pointer-events: none;
+
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+
+    background: #fff1d6;
+
+    box-shadow:
+        inset -17px -5px 0 -3px #15121f,
+        0 0 18px rgba(255, 230, 205, 0.35),
+        0 0 40px rgba(210, 175, 255, 0.18);
+
+    opacity: 0.9;
+    animation: moonGlow 5s ease-in-out infinite alternate;
+}
+
 /* Aurora movement */
-@keyframes galaxyBackground {
+@keyframes auroraWaves {
     0% {
-        background-position: 0% 0%;
+        transform: translate(-3%, -2%) rotate(-5deg) scale(1);
+    }
+
+    50% {
+        transform: translate(2%, 3%) rotate(3deg) scale(1.08);
     }
 
     100% {
-        background-position: 100% 100%;
+        transform: translate(-1%, 2%) rotate(-3deg) scale(1.04);
     }
 }
 
-/* Gentle star twinkling */
-@keyframes starTwinkle {
-    0% {
-        opacity: 0.35;
+/* Gentle moon glow */
+@keyframes moonGlow {
+    from {
+        opacity: 0.75;
+        filter: brightness(0.95);
     }
 
-    100% {
-        opacity: 0.9;
-    }
-}
-
-/* Shooting star movement */
-@keyframes shootingStar {
-    0%, 65% {
-        opacity: 0;
-        transform: translate(0, 0) rotate(-35deg);
-    }
-
-    68% {
-        opacity: 0.8;
-    }
-
-    78% {
-        opacity: 0;
-        transform: translate(-220px, 180px) rotate(-35deg);
-    }
-
-    100% {
-        opacity: 0;
+    to {
+        opacity: 1;
+        filter: brightness(1.12);
     }
 }
 
-/* Hide galaxy effects during Focus Mode */
+/* Hide moon during Focus Mode */
 body.focus-mode::after {
     display: none;
 }
 
 /* Accessibility */
 @media (prefers-reduced-motion: reduce) {
-    body:not(.focus-mode),
     body:not(.focus-mode)::before,
     body:not(.focus-mode)::after {
         animation: none !important;
