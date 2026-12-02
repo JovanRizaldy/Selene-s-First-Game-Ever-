@@ -108,8 +108,12 @@ const gachaTokensDisplay = document.getElementById("gacha-tokens");
 
 // Update reward displays
 function updateRewards() {
+
     totalPointsDisplay.textContent = totalPoints;
     gachaTokensDisplay.textContent = gachaTokens;
+
+    // Update Gacha Token progress bar
+    updateProgress();
 }
 
 // Save reward progress
@@ -449,25 +453,21 @@ function updateMoves() {
     movesDisplay.textContent = moves;
 }
 
-// Update Puzzle Progress
+// Update Gacha Token Progress
 function updateProgress() {
 
-    let correctTiles = 0;
-
-    // Count numbered tiles in their correct positions
-    for (let i = 0; i < SIZE * SIZE - 1; i++) {
-
-        if (tiles[i] === i + 1) {
-            correctTiles++;
-        }
-
-    }
+    // Calculate points toward the next token
+    const progressPoints = totalPoints % POINTS_PER_TOKEN;
 
     // Calculate progress percentage
-    const percentage = (correctTiles / 8) * 100;
+    const percentage =
+        (progressPoints / POINTS_PER_TOKEN) * 100;
 
-    // Update progress display
-    progressCount.textContent = correctTiles + " / 8";
+    // Update progress text
+    progressCount.textContent =
+        `${progressPoints} / ${POINTS_PER_TOKEN} (${percentage}%)`;
+
+    // Update progress bar width
     progressFill.style.width = percentage + "%";
 }
 
