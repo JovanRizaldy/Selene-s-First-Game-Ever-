@@ -1563,25 +1563,29 @@ body.focus-mode .game-controls {
 body:not(.focus-mode) {
     background:
         radial-gradient(
-            ellipse at 20% 25%,
-            rgba(130, 75, 210, 0.16),
-            transparent 45%
+            ellipse at 15% 20%,
+            rgba(145, 75, 245, 0.30),
+            transparent 48%
         ),
         radial-gradient(
-            ellipse at 80% 65%,
-            rgba(220, 90, 170, 0.13),
-            transparent 45%
+            ellipse at 85% 60%,
+            rgba(245, 85, 185, 0.25),
+            transparent 48%
         ),
         radial-gradient(
-            ellipse at 50% 90%,
-            rgba(90, 65, 180, 0.14),
+            ellipse at 45% 95%,
+            rgba(85, 100, 235, 0.28),
             transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 70% 15%,
+            rgba(80, 190, 220, 0.14),
+            transparent 42%
         ),
         #15121f !important;
 
     background-size: 200% 200%;
-    animation: galaxyBackground 24s ease-in-out infinite alternate;
-    position: relative;
+    animation: galaxyBackground 18s ease-in-out infinite;    position: relative;
     isolation: isolate;
 }
 
@@ -1635,14 +1639,18 @@ body:not(.focus-mode)::after {
     pointer-events: none;
 
     background-image:
-        radial-gradient(2px 2px at 10% 20%, rgba(255,255,255,0.8) 50%, transparent 100%),
-        radial-gradient(2px 2px at 25% 75%, rgba(255,190,230,0.7) 50%, transparent 100%),
-        radial-gradient(1px 1px at 40% 35%, rgba(255,255,255,0.8) 50%, transparent 100%),
-        radial-gradient(2px 2px at 60% 15%, rgba(210,180,255,0.8) 50%, transparent 100%),
-        radial-gradient(1px 1px at 75% 55%, rgba(255,255,255,0.8) 50%, transparent 100%),
-        radial-gradient(2px 2px at 90% 30%, rgba(255,190,230,0.7) 50%, transparent 100%),
-        radial-gradient(1px 1px at 85% 85%, rgba(255,255,255,0.8) 50%, transparent 100%),
-        radial-gradient(1px 1px at 15% 90%, rgba(210,180,255,0.8) 50%, transparent 100%);
+        radial-gradient(2px 2px at 10% 20%, white 50%, transparent 100%),
+        radial-gradient(2px 2px at 25% 75%, #ffc5e8 50%, transparent 100%),
+        radial-gradient(1px 1px at 40% 35%, white 50%, transparent 100%),
+        radial-gradient(2px 2px at 60% 15%, #d8bdff 50%, transparent 100%),
+        radial-gradient(2px 2px at 75% 55%, white 50%, transparent 100%),
+        radial-gradient(2px 2px at 90% 30%, #ffbde5 50%, transparent 100%),
+        radial-gradient(2px 2px at 85% 85%, white 50%, transparent 100%),
+        radial-gradient(1px 1px at 15% 90%, #d2b4ff 50%, transparent 100%),
+        radial-gradient(3px 3px at 35% 15%, #f6d8ff 50%, transparent 100%),
+        radial-gradient(2px 2px at 55% 80%, #b9caff 50%, transparent 100%),
+        radial-gradient(2px 2px at 5% 55%, white 50%, transparent 100%),
+        radial-gradient(3px 3px at 95% 75%, #ffc5e8 50%, transparent 100%);
 
     animation: starTwinkle 4s ease-in-out infinite alternate;
 }
@@ -1725,7 +1733,7 @@ body:not(.focus-mode)::after {
         radial-gradient(1px 1px at 85% 85%, rgba(255,255,255,0.8) 50%, transparent 100%),
         radial-gradient(1px 1px at 15% 90%, rgba(210,180,255,0.8) 50%, transparent 100%);
 
-    animation: starTwinkle 4s ease-in-out infinite alternate;
+    animation: starTwinkle 2.5s ease-in-out infinite alternate;
 }
 
 /* Shooting star */
@@ -1803,35 +1811,37 @@ body:not(.focus-mode) .game-container::after {
     0% {
         background-position: 0% 0%;
     }
-
+    50% {
+        background-position: 100% 60%;
+    }
     100% {
-        background-position: 100% 100%;
+        background-position: 0% 100%;
     }
 }
 
 @keyframes starTwinkle {
     0% {
-        opacity: 0.35;
+        opacity: 0.45;
     }
 
     100% {
-        opacity: 0.9;
+        opacity: 1;
     }
 }
 
 @keyframes shootingStar {
-    0%, 65% {
+    0%, 55% {
         opacity: 0;
         transform: translate(0, 0) rotate(-35deg);
     }
 
-    68% {
-        opacity: 0.8;
+    58% {
+        opacity: 1;
     }
 
-    78% {
+    72% {
         opacity: 0;
-        transform: translate(-220px, 180px) rotate(-35deg);
+        transform: translate(-260px, 210px) rotate(-35deg);
     }
 
     100% {
