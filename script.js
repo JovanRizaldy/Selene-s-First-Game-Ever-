@@ -313,6 +313,9 @@ function isAdjacent(index1, index2) {
 // Move a tile with natural animation
 function moveTile(index) {
 
+    console.log("Focus Mode:", document.body.classList.contains("focus-mode"));
+    console.log("Game started:", gameStarted);
+
     // Prevent playing outside Focus Mode
     if (!document.body.classList.contains("focus-mode")) {
         return;
@@ -784,6 +787,8 @@ exitFocusButton.addEventListener("click", () => {
 
     // Pause the game
     gameStarted = false;
+    console.log("Back clicked");
+    console.log("Game started:", gameStarted);
 
     // Exit Focus Mode
     document.body.classList.remove("focus-mode");
