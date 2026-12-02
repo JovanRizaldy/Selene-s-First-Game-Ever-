@@ -755,8 +755,9 @@ previewButton.addEventListener("click", () => {
 });
 
 // Shuffle button
-shuffleButton.addEventListener("click", shufflePuzzle);
-
+shuffleButton.addEventListener("click", () => {
+    shufflePuzzle();
+});
 
 startPuzzleButton.addEventListener("click", () => {
 
