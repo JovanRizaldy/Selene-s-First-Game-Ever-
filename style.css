@@ -1657,3 +1657,45 @@ body.focus-mode .game-controls {
     font-size: 9px;
     font-weight: bold;
 }
+
+/* Token Balance and Roulette Button */
+
+.token-owned {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.token-balance {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#open-roulette-btn {
+    padding: 9px 12px;
+    border: none;
+    border-radius: 12px;
+    background: #f28eae;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+#open-roulette-btn:hover {
+    background: #e879a0;
+}
+
+#open-roulette-btn:active {
+    transform: scale(0.96);
+}
+
+/* Make sure hidden roulette stays hidden */
+
+.love-roulette-section[hidden] {
+    display: none !important;
+}

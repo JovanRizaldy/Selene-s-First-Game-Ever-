@@ -146,6 +146,13 @@ function updateRewards() {
         gachaTokensDisplay.textContent = gachaTokens;
     }
 
+    const rouletteTokenDisplay =
+        document.getElementById("roulette-token-count");
+
+    if (rouletteTokenDisplay) {
+        rouletteTokenDisplay.textContent = gachaTokens;
+    }
+
     updateProgress();
 }
 
@@ -907,6 +914,24 @@ updateRewards();
 
 // Initialize Love Roulette
 renderRouletteWheel();
+
+// Open Love Roulette
+const openRouletteButton =
+    document.getElementById("open-roulette-btn");
+
+const rouletteSection =
+    document.getElementById("love-roulette-section");
+
+openRouletteButton.addEventListener("click", () => {
+
+    rouletteSection.hidden = false;
+
+    rouletteSection.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+});
 
 // Play Again button
 playAgainButton.addEventListener("click", () => {
