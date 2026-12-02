@@ -1427,3 +1427,13 @@ body.focus-mode .progress-card {
 body.focus-mode .puzzle-status-card {
     display: flex;
 }
+
+/* Hide Shuffle and Preview buttons by default */
+.game-controls {
+    display: none;
+}
+
+/* Show buttons only during Focus Mode */
+body.focus-mode .game-controls {
+    display: flex;
+}
