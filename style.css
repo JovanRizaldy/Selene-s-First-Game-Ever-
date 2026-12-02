@@ -1631,195 +1631,197 @@ body:not(.focus-mode)::before {
 }
 
 /* =================================
-   DREAMY AURORA + REALISTIC MOON
+   SUBTLE GALAXY + MOON BACKGROUND
    MAIN MENU ONLY
 ================================= */
 
 /* Main menu background */
 body:not(.focus-mode) {
-    background: #15121f !important;
+    background:
+        radial-gradient(
+            ellipse at 20% 25%,
+            rgba(130, 75, 210, 0.16),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 80% 65%,
+            rgba(220, 90, 170, 0.13),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 50% 90%,
+            rgba(90, 65, 180, 0.14),
+            transparent 50%
+        ),
+        #15121f !important;
+
+    background-size: 200% 200%;
+    animation: galaxyBackground 24s ease-in-out infinite alternate;
     position: relative;
     isolation: isolate;
 }
 
-/* Keep game content above the aurora */
+/* Keep game content above all background decorations */
 body:not(.focus-mode) .game-container {
     position: relative;
-    z-index: 1;
+    z-index: 2;
 }
 
-/* =================================
-   AURORA ANIMATION
-================================= */
-
-body:not(.focus-mode)::before {
-    content: "";
-    position: fixed;
-    inset: -35%;
-    width: 170%;
-    height: 170%;
-    z-index: 0;
-    pointer-events: none;
-
-    background:
-        /* Purple aurora */
-        radial-gradient(
-            ellipse at 25% 35%,
-            rgba(150, 75, 255, 0.48),
-            transparent 45%
-        ),
-
-        /* Pink aurora */
-        radial-gradient(
-            ellipse at 65% 30%,
-            rgba(255, 100, 190, 0.38),
-            transparent 42%
-        ),
-
-        /* Blue aurora */
-        radial-gradient(
-            ellipse at 45% 65%,
-            rgba(65, 130, 255, 0.38),
-            transparent 48%
-        ),
-
-        /* Greenish aurora highlights */
-        radial-gradient(
-            ellipse at 75% 75%,
-            rgba(100, 220, 190, 0.20),
-            transparent 40%
-        ),
-
-        /* Flowing light ribbons */
-        linear-gradient(
-            115deg,
-            transparent 20%,
-            rgba(160, 100, 255, 0.18) 35%,
-            rgba(255, 145, 220, 0.22) 45%,
-            rgba(100, 180, 255, 0.18) 55%,
-            transparent 72%
-        );
-
-    background-size: 150% 150%;
-    filter: blur(24px);
-    opacity: 0.95;
-    mix-blend-mode: screen;
-
-    animation: auroraFlow 14s ease-in-out infinite alternate;
-}
-
-@keyframes auroraFlow {
-    0% {
-        transform: translate(-5%, -3%) rotate(-8deg) scale(1);
-    }
-
-    25% {
-        transform: translate(3%, 2%) rotate(4deg) scale(1.08);
-    }
-
-    50% {
-        transform: translate(-2%, 5%) rotate(-3deg) scale(1.12);
-    }
-
-    75% {
-        transform: translate(5%, -2%) rotate(7deg) scale(1.06);
-    }
-
-    100% {
-        transform: translate(-4%, 3%) rotate(-5deg) scale(1.1);
-    }
-}
-
-/* =================================
-   REALISTIC MOON
-================================= */
-
+/* Twinkling stars */
 body:not(.focus-mode)::after {
     content: "";
     position: fixed;
-    top: 9%;
-    right: 9%;
-    width: 76px;
-    height: 76px;
-    border-radius: 50%;
-    z-index: 2;
+    inset: 0;
+    z-index: 0;
     pointer-events: none;
 
-    /* Lunar surface and crater shading */
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, rgba(255,255,255,0.8) 50%, transparent 100%),
+        radial-gradient(2px 2px at 25% 75%, rgba(255,190,230,0.7) 50%, transparent 100%),
+        radial-gradient(1px 1px at 40% 35%, rgba(255,255,255,0.8) 50%, transparent 100%),
+        radial-gradient(2px 2px at 60% 15%, rgba(210,180,255,0.8) 50%, transparent 100%),
+        radial-gradient(1px 1px at 75% 55%, rgba(255,255,255,0.8) 50%, transparent 100%),
+        radial-gradient(2px 2px at 90% 30%, rgba(255,190,230,0.7) 50%, transparent 100%),
+        radial-gradient(1px 1px at 85% 85%, rgba(255,255,255,0.8) 50%, transparent 100%),
+        radial-gradient(1px 1px at 15% 90%, rgba(210,180,255,0.8) 50%, transparent 100%);
+
+    animation: starTwinkle 4s ease-in-out infinite alternate;
+}
+
+/* Shooting star */
+body:not(.focus-mode) .game-container::before {
+    content: "";
+    position: fixed;
+    top: 15%;
+    left: 75%;
+    width: 90px;
+    height: 2px;
+    z-index: -1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 210, 245, 0.8),
+        transparent
+    );
+
+    opacity: 0;
+    transform: rotate(-35deg);
+    animation: shootingStar 12s linear infinite;
+}
+
+/* =================================
+   MOON — BACKGROUND ONLY
+================================= */
+
+body:not(.focus-mode) {
+    --moon-size: 76px;
+}
+
+/* Moon is attached to the body background layer */
+body:not(.focus-mode) .game-container::after {
+    content: "";
+    position: fixed;
+    top: 8%;
+    right: 9%;
+    width: var(--moon-size);
+    height: var(--moon-size);
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+
     background:
+        radial-gradient(circle at 28% 30%, rgba(255,255,255,0.65) 0%, transparent 12%),
+        radial-gradient(circle at 68% 25%, rgba(130,120,115,0.30) 0%, transparent 14%),
+        radial-gradient(circle at 42% 65%, rgba(120,110,105,0.28) 0%, transparent 17%),
+        radial-gradient(circle at 75% 65%, rgba(255,255,255,0.28) 0%, transparent 10%),
+        radial-gradient(circle at 30% 80%, rgba(130,120,115,0.24) 0%, transparent 12%),
         radial-gradient(
-            circle at 28% 32%,
-            rgba(255, 255, 255, 0.75) 0%,
-            transparent 12%
-        ),
-        radial-gradient(
-            circle at 65% 25%,
-            rgba(145, 132, 125, 0.35) 0%,
-            transparent 13%
-        ),
-        radial-gradient(
-            circle at 42% 68%,
-            rgba(135, 122, 115, 0.30) 0%,
-            transparent 16%
-        ),
-        radial-gradient(
-            circle at 75% 65%,
-            rgba(255, 255, 255, 0.35) 0%,
-            transparent 9%
-        ),
-        radial-gradient(
-            circle at 30% 80%,
-            rgba(150, 135, 125, 0.25) 0%,
-            transparent 11%
-        ),
-        radial-gradient(
-            circle at 35% 28%,
-            #fffef1 0%,
-            #e9dfc9 42%,
-            #c6b9a9 78%,
-            #8f8790 100%
+            circle at 35% 30%,
+            #fffef2 0%,
+            #eee4d2 45%,
+            #c9bdad 78%,
+            #8d8490 100%
         );
 
     box-shadow:
-        inset -9px -7px 16px rgba(35, 28, 48, 0.45),
-        inset 5px 5px 12px rgba(255, 255, 255, 0.55),
-        0 0 14px rgba(255, 238, 210, 0.35),
-        0 0 35px rgba(210, 180, 255, 0.20);
+        inset -9px -7px 16px rgba(35,28,48,0.4),
+        inset 5px 5px 12px rgba(255,255,255,0.45),
+        0 0 18px rgba(255,230,205,0.28),
+        0 0 38px rgba(210,175,255,0.16);
 
-    opacity: 0.96;
+    opacity: 0.9;
     animation: moonGlow 6s ease-in-out infinite alternate;
+}
+
+/* =================================
+   ANIMATIONS
+================================= */
+
+@keyframes galaxyBackground {
+    0% {
+        background-position: 0% 0%;
+    }
+
+    100% {
+        background-position: 100% 100%;
+    }
+}
+
+@keyframes starTwinkle {
+    0% {
+        opacity: 0.35;
+    }
+
+    100% {
+        opacity: 0.9;
+    }
+}
+
+@keyframes shootingStar {
+    0%, 65% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(-35deg);
+    }
+
+    68% {
+        opacity: 0.8;
+    }
+
+    78% {
+        opacity: 0;
+        transform: translate(-220px, 180px) rotate(-35deg);
+    }
+
+    100% {
+        opacity: 0;
+    }
 }
 
 @keyframes moonGlow {
     from {
         filter: brightness(0.94);
-        box-shadow:
-            inset -9px -7px 16px rgba(35, 28, 48, 0.45),
-            inset 5px 5px 12px rgba(255, 255, 255, 0.55),
-            0 0 12px rgba(255, 238, 210, 0.28),
-            0 0 25px rgba(210, 180, 255, 0.15);
     }
 
     to {
         filter: brightness(1.08);
-        box-shadow:
-            inset -9px -7px 16px rgba(35, 28, 48, 0.45),
-            inset 5px 5px 12px rgba(255, 255, 255, 0.55),
-            0 0 20px rgba(255, 238, 210, 0.45),
-            0 0 45px rgba(210, 180, 255, 0.25);
     }
 }
 
-/* Hide both effects during Focus Mode */
-body.focus-mode::before,
-body.focus-mode::after {
+/* Hide background decorations during Focus Mode */
+body.focus-mode::after,
+body.focus-mode .game-container::before,
+body.focus-mode .game-container::after {
     display: none;
 }
 
 /* Accessibility */
 @media (prefers-reduced-motion: reduce) {
-    body:not(.focus-mode)::before,
-    body:not(.focus-mode)::after {
+    body:not(.focus-mode),
+    body:not(.focus-mode)::after,
+    body:not(.focus-mode) .game-container::before,
+    body:not(.focus-mode) .game-container::after {
         animation: none !important;
     }
 }
