@@ -5,7 +5,7 @@
   "description": "Game sederhana untuk Selene dari Jovan yang ingin menjadi seseorang yang bermakna baginya.",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "browser",
   "orientation": "portrait",
   "background_color": "#17111F",
   "theme_color": "#17111F",
