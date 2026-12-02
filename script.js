@@ -814,19 +814,18 @@ shufflePuzzle(true);
 updateRewards();
 
 // Play Again button
+
 playAgainButton.addEventListener("click", () => {
 
     // Close victory popup
     victoryModal.hidden = true;
 
-    // Prepare a new puzzle
+    // Stop the previous game
     gameStarted = false;
-    puzzleCompleted = false;
 
-    // Start a new puzzle
+    // Start a new shuffled puzzle
+    // shufflePuzzle() will detect puzzleCompleted
+    // and automatically select a new photo and reset shuffle allowance
     shufflePuzzle();
-
-    // Show the Start button again
-    puzzleCover.hidden = false;
 
 });
