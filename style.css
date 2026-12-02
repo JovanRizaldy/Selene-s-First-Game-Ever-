@@ -1401,7 +1401,7 @@ body.focus-mode .progress-card {
 
 .token-owned {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: center;
     margin-top: 12px;
     padding-top: 10px;
@@ -1410,10 +1410,20 @@ body.focus-mode .progress-card {
 
 .token-owned span {
     color: #D7B8E8;
-    font-size: 13px;
+    font-size: 10px;
 }
 
 .token-owned strong {
     color: #FF8FB8;
-    font-size: 18px;
+    font-size: 13px;
+}
+
+/* Hide move counter and timer by default */
+.puzzle-status-card {
+    display: none;
+}
+
+/* Show them only while playing in Focus Mode */
+body.focus-mode .puzzle-status-card {
+    display: flex;
 }
