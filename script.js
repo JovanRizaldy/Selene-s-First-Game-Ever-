@@ -328,7 +328,7 @@ function moveTile(index) {
 
     console.log("Is animating:", isAnimating);
     console.log("Puzzle completed:", puzzleCompleted);
-    
+
     if (isAnimating || puzzleCompleted) return;
     
     if (isAnimating) return;
@@ -823,6 +823,3 @@ playAgainButton.addEventListener("click", () => {
     shufflePuzzle();
 
 });
-
-createSolvedPuzzle();
-shufflePuzzle();
