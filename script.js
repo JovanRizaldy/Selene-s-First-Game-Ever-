@@ -754,13 +754,17 @@ previewButton.addEventListener("click", () => {
 // Shuffle button
 shuffleButton.addEventListener("click", shufflePuzzle);
 
+
 startPuzzleButton.addEventListener("click", () => {
+
+    // Activate Focus Mode
+    document.body.classList.add("focus-mode");
 
     // Hide the puzzle cover
     puzzleCover.hidden = true;
 
-    // Activate Focus Mode
-    document.body.classList.add("focus-mode");
+    // Activate tile movement
+    gameStarted = true;
 
     // Start the entrance animation again
     const focusArea = document.getElementById("focus-game-area");
@@ -771,12 +775,11 @@ startPuzzleButton.addEventListener("click", () => {
 
     // Start timer
     seconds = 0;
-    gameStarted = true;
-
     updateTimer();
     startTimer();
 
 });
+
 
 const exitFocusButton = document.getElementById("exit-focus-btn");
 
