@@ -112,7 +112,7 @@ function updateRewards() {
     totalPointsDisplay.textContent = totalPoints;
     gachaTokensDisplay.textContent = gachaTokens;
 
-    // Update Gacha Token progress bar
+    // Refresh Gacha Token progress
     updateProgress();
 }
 
@@ -456,18 +456,20 @@ function updateMoves() {
 // Update Gacha Token Progress
 function updateProgress() {
 
-    // Calculate points toward the next token
     const progressPoints = totalPoints % POINTS_PER_TOKEN;
 
-    // Calculate progress percentage
     const percentage =
         (progressPoints / POINTS_PER_TOKEN) * 100;
 
-    // Update progress text
-    progressCount.textContent =
-        `${progressPoints} / ${POINTS_PER_TOKEN} (${percentage}%)`;
+    const progressCount =
+        document.getElementById("progress-count");
 
-    // Update progress bar width
+    const progressFill =
+        document.getElementById("progress-fill");
+
+    progressCount.textContent =
+        `${progressPoints} / ${POINTS_PER_TOKEN}`;
+
     progressFill.style.width = percentage + "%";
 }
 

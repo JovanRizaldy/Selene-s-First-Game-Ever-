@@ -1349,3 +1349,41 @@ body.focus-mode #focus-game-area .exit-focus-btn:hover {
 body.focus-mode #focus-game-area .exit-focus-btn:active {
     transform: scale(0.95);
 }
+
+/* =================================
+   PUZZLE STATUS CARD
+================================= */
+
+.puzzle-status-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 14px 18px;
+
+    background: white;
+    border-radius: 16px;
+
+    box-sizing: border-box;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.puzzle-status-card .progress-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    flex: 1;
+    text-align: center;
+}
+
+.puzzle-status-card .progress-stat span {
+    font-size: 13px;
+}
+
+.puzzle-status-card .progress-stat strong {
+    font-size: 20px;
+    color: #e879a9;
+}
