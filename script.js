@@ -189,6 +189,17 @@ function createTileElement(tile) {
     );
 
     button.addEventListener("click", () => {
+
+        // Only allow tile movement during active Focus Mode
+        if (!document.body.classList.contains("focus-mode")) {
+            return;
+        }
+
+        // Prevent movement if the game hasn't started
+        if (!gameStarted) {
+            return;
+        }
+
         const currentIndex = tiles.indexOf(tile);
         moveTile(currentIndex);
     });
@@ -402,6 +413,13 @@ function shufflePuzzle(isInitialSetup = false) {
         }
 
         shuffleCount++;
+    }
+
+    if (
+        !document.body.classList.contains("focus-mode") &&
+        !isInitialSetup
+    ) {
+        return;
     }
 
     createSolvedPuzzle();
@@ -714,6 +732,10 @@ function checkWin() {
 // Preview button
 previewButton.addEventListener("click", () => {
     alert("IHHHHHHH GABOLEH CAPEK, LAMALOH AKU BIKINNYA 😭");
+
+    if (!document.body.classList.contains("focus-mode")) {
+        return;
+    }    
 });
 
 // Shuffle button
@@ -745,9 +767,19 @@ startPuzzleButton.addEventListener("click", () => {
 
 const exitFocusButton = document.getElementById("exit-focus-btn");
 
-exitFocusButton.addEventListener("click", function () {
+exitFocusButton.addEventListener("click", () => {
 
+    // Stop the timer
+    stopTimer();
+
+    // Pause the game
+    gameStarted = false;
+
+    // Exit Focus Mode
     document.body.classList.remove("focus-mode");
+
+    // Show the puzzle cover again
+    puzzleCover.hidden = false;
 
 });
 
