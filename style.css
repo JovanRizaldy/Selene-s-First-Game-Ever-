@@ -1449,3 +1449,15 @@ body.focus-mode .game-controls {
         margin-bottom: 12px;
     }
 }
+
+/* Move game closer to the top on mobile */
+@media screen and (max-width: 768px) {
+    body:not(.focus-mode) {
+        align-items: flex-start !important;
+        padding-top: 8px;
+    }
+
+    body:not(.focus-mode) .game-container {
+        margin-top: 0;
+    }
+}
