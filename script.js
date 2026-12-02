@@ -310,7 +310,8 @@ function isAdjacent(index1, index2) {
     return rowDistance + colDistance === 1;
 }
 
-// Move a tile with natural animation
+
+// Move multiple tiles with natural animation
 function moveTile(index) {
 
     console.log("Focus Mode:", document.body.classList.contains("focus-mode"));
@@ -330,40 +331,89 @@ function moveTile(index) {
     console.log("Puzzle completed:", puzzleCompleted);
 
     if (isAnimating || puzzleCompleted) return;
-    
-    if (isAnimating) return;
 
     const emptyIndex = findEmptyTile();
 
-    if (!isAdjacent(index, emptyIndex)) return;
+    // Get row and column positions
+    const selectedRow = Math.floor(index / SIZE);
+    const selectedCol = index % SIZE;
 
-    // Swap tiles
-[tiles[index], tiles[emptyIndex]] =
-    [tiles[emptyIndex], tiles[index]];
+    const emptyRow = Math.floor(emptyIndex / SIZE);
+    const emptyCol = emptyIndex % SIZE;
 
-moves++;
-updateMoves();
-updateProgress();
+    // Only allow movement in the same row or column
+    const sameRow = selectedRow === emptyRow;
+    const sameColumn = selectedCol === emptyCol;
 
-// Check whether the moved tile is now in its correct position
-const movedTile = tiles[emptyIndex];
+    if (!sameRow && !sameColumn) return;
 
-const isCorrectPlacement =
-    emptyIndex < SIZE * SIZE - 1 &&
-    movedTile === emptyIndex + 1;
+    // Determine movement direction
+    const step = sameRow
+        ? Math.sign(emptyIndex - index)
+        : Math.sign(emptyIndex - index) * SIZE;
+
+    // Store tiles that will move
+    const movedTiles = [];
+
+    for (
+        let currentIndex = index;
+        currentIndex !== emptyIndex;
+        currentIndex += step
+    ) {
+
+        const destinationIndex = currentIndex + step;
+        const tile = tiles[currentIndex];
+
+        movedTiles.push({
+            tile: tile,
+            destination: destinationIndex
+        });
+    }
+
+    // Shift all tiles toward the empty slot
+    for (
+        let currentIndex = emptyIndex;
+        currentIndex !== index;
+        currentIndex -= step
+    ) {
+
+        tiles[currentIndex] = tiles[currentIndex - step];
+    }
+
+    // Empty the original selected tile position
+    tiles[index] = EMPTY;
+
+    // Count the entire action as ONE move
+    moves++;
+
+    updateMoves();
+    updateProgress();
+
+    // Find all tiles that are now correctly positioned
+    const correctlyPlacedTiles = movedTiles.filter(item => {
+
+        return (
+            item.destination < SIZE * SIZE - 1 &&
+            item.tile === item.destination + 1
+        );
+
+    });
 
     // Start animation
     isAnimating = true;
+
     renderBoard(true);
 
-    // Play correct placement effect
-    if (isCorrectPlacement) {
+    // Play correct placement effects
+    correctlyPlacedTiles.forEach(item => {
 
-        const correctTileElement = tileElements.get(movedTile);
+        const correctTileElement = tileElements.get(item.tile);
+
+        if (!correctTileElement) return;
 
         correctTileElement.classList.remove("correct-placement");
 
-        // Restart the animation if necessary
+        // Restart animation if necessary
         void correctTileElement.offsetWidth;
 
         correctTileElement.classList.add("correct-placement");
@@ -375,38 +425,40 @@ const isCorrectPlacement =
             },
             { once: true }
         );
-    }
+
+    });
 
     // Finish animation
     setTimeout(() => {
 
         isAnimating = false;
 
-    // Check if puzzle is solved
-    if (checkWin()) {
+        // Check if puzzle is solved
+        if (checkWin()) {
 
-        puzzleCompleted = true;
+            puzzleCompleted = true;
 
-        stopTimer();
+            stopTimer();
 
-        // Start puzzle completion celebration
-        board.classList.add("puzzle-complete");
+            // Start puzzle completion celebration
+            board.classList.add("puzzle-complete");
 
-        // Create heart explosion
-        createHeartExplosion();
+            // Create heart explosion
+            createHeartExplosion();
 
-        // Show victory popup after celebration
-        setTimeout(() => {
+            // Show victory popup after celebration
+            setTimeout(() => {
 
-            board.classList.remove("puzzle-complete");
+                board.classList.remove("puzzle-complete");
 
-            showVictoryPopup();
+                showVictoryPopup();
 
-        }, 1700);
-    }
+            }, 1700);
+        }
 
     }, ANIMATION_DURATION + 30);
 }
+
 
 // Shuffle puzzle using valid moves
 function shufflePuzzle(isInitialSetup = false) {
