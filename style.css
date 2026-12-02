@@ -1416,6 +1416,7 @@ body.focus-mode .progress-card {
 .token-owned strong {
     color: #FF8FB8;
     font-size: 13px;
+    margin-left: 6px;
 }
 
 /* Hide move counter and timer by default */
