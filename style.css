@@ -1454,7 +1454,7 @@ body.focus-mode .game-controls {
 @media screen and (max-width: 768px) {
     body:not(.focus-mode) {
         align-items: flex-start !important;
-        padding-top: 26px;
+        padding-top: 50px;
     }
 
     body:not(.focus-mode) .game-container {
