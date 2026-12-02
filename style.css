@@ -1581,10 +1581,44 @@ body:not(.focus-mode) {
 }
 
 /* Keep the game content above the background */
-body:not(.focus-mode) .game-container {
-    position: relative;
-    z-index: 1;
+
+body:not(.focus-mode) .game-container::after {
+    content: "";
+    position: fixed;
+
+    /* Move moon away from the title */
+    top: 4%;
+    right: 5%;
+
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(circle at 28% 30%, rgba(255,255,255,0.45) 0%, transparent 12%),
+        radial-gradient(circle at 68% 25%, rgba(130,120,115,0.30) 0%, transparent 14%),
+        radial-gradient(circle at 42% 65%, rgba(120,110,105,0.28) 0%, transparent 17%),
+        radial-gradient(circle at 75% 65%, rgba(255,255,255,0.20) 0%, transparent 10%),
+        radial-gradient(
+            circle at 35% 30%,
+            #e9dfca 0%,
+            #d3c7b5 55%,
+            #a69a91 100%
+        );
+
+    box-shadow:
+        inset -8px -6px 13px rgba(35,28,48,0.45),
+        inset 4px 4px 9px rgba(255,255,255,0.3),
+        0 0 10px rgba(255,230,205,0.16),
+        0 0 22px rgba(210,175,255,0.10);
+
+    opacity: 0.72;
+    animation: moonGlow 6s ease-in-out infinite alternate;
 }
+
 
 /* Twinkling stars */
 body:not(.focus-mode)::after {
