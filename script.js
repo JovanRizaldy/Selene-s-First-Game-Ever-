@@ -326,6 +326,9 @@ function moveTile(index) {
         return;
     }
 
+    console.log("Is animating:", isAnimating);
+    console.log("Puzzle completed:", puzzleCompleted);
+    
     if (isAnimating || puzzleCompleted) return;
     
     if (isAnimating) return;
