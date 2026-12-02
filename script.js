@@ -109,9 +109,6 @@ const gachaTokensDisplay = document.getElementById("gacha-tokens");
 // Update reward displays
 function updateRewards() {
 
-    totalPointsDisplay.textContent = totalPoints;
-    gachaTokensDisplay.textContent = gachaTokens;
-
     // Refresh Gacha Token progress
     updateProgress();
 }
@@ -379,7 +376,7 @@ const isCorrectPlacement =
 }
 
 // Shuffle puzzle using valid moves
-function shufflePuzzle() {
+function shufflePuzzle(isInitialSetup = false) {
 
     // Select a new photo only after completing the previous puzzle
     if (puzzleCompleted) {
@@ -390,13 +387,16 @@ function shufflePuzzle() {
         shuffleCount = 0;
     }
 
-    // Stop if all shuffle attempts have been used
-    if (shuffleCount >= MAX_SHUFFLES) {
-        return;
-    }
+    // Only count manual shuffle attempts
+    if (!isInitialSetup) {
 
-    // Count this shuffle
-    shuffleCount++;
+        // Stop if all shuffle attempts have been used
+        if (shuffleCount >= MAX_SHUFFLES) {
+            return;
+        }
+
+        shuffleCount++;
+    }
 
     createSolvedPuzzle();
 
@@ -467,10 +467,14 @@ function updateProgress() {
     const progressFill =
         document.getElementById("progress-fill");
 
-    progressCount.textContent =
-        `${progressPoints} / ${POINTS_PER_TOKEN}`;
+    if (progressCount) {
+        progressCount.textContent =
+            `${progressPoints} / ${POINTS_PER_TOKEN}`;
+    }
 
-    progressFill.style.width = percentage + "%";
+    if (progressFill) {
+        progressFill.style.width = percentage + "%";
+    }
 }
 
 // Format time as MM:SS
@@ -744,7 +748,10 @@ exitFocusButton.addEventListener("click", function () {
 // Start game with a random photo
 currentPuzzleImage = getNextPuzzleImage();
 
-// Load saved reward information
+// Initialize the first puzzle automatically
+shufflePuzzle(true);
+
+// Load saved reward progress into the progress bar
 updateRewards();
 
 // Play Again button
