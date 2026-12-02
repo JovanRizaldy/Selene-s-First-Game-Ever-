@@ -313,6 +313,16 @@ function isAdjacent(index1, index2) {
 // Move a tile with natural animation
 function moveTile(index) {
 
+    // Prevent playing outside Focus Mode
+    if (!document.body.classList.contains("focus-mode")) {
+        return;
+    }
+
+    // Prevent playing when the game is paused or not started
+    if (!gameStarted) {
+        return;
+    }
+
     if (isAnimating || puzzleCompleted) return;
     
     if (isAnimating) return;
