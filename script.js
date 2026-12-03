@@ -61,7 +61,7 @@ function playHapticFeedback() {
 
     // Check whether the browser supports vibration
     if ("vibrate" in navigator) {
-        navigator.vibrate(35);
+        navigator.vibrate(55);
     }
 
 }
