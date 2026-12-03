@@ -53,6 +53,19 @@ const MAX_SHUFFLES = 3;
 // Animation settings
 const ANIMATION_DURATION = 220;
 
+// =================================
+// HAPTIC FEEDBACK
+// =================================
+
+function playHapticFeedback() {
+
+    // Check whether the browser supports vibration
+    if ("vibrate" in navigator) {
+        navigator.vibrate(15);
+    }
+
+}
+
 // Animation state
 let isAnimating = false;
 
@@ -190,19 +203,24 @@ function createTileElement(tile) {
 
     button.addEventListener("click", () => {
 
-        // Only allow tile movement during active Focus Mode
-        if (!document.body.classList.contains("focus-mode")) {
-            return;
-        }
+    // Only allow tile movement during active Focus Mode
+    if (!document.body.classList.contains("focus-mode")) {
+        return;
+    }
 
-        // Prevent movement if the game hasn't started
-        if (!gameStarted) {
-            return;
-        }
+    // Prevent movement if the game hasn't started
+    if (!gameStarted) {
+        return;
+    }
 
-        const currentIndex = tiles.indexOf(tile);
-        moveTile(currentIndex);
-    });
+    const currentIndex = tiles.indexOf(tile);
+
+    // Play haptic feedback
+    playHapticFeedback();
+
+    // Move the selected tile
+    moveTile(currentIndex);
+});
 
     return button;
 }
