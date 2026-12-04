@@ -1875,3 +1875,45 @@ body.focus-mode .game-container::after {
         animation: none !important;
     }
 }
+
+/* ============================= */
+/* LOVE ROULETTE NAVIGATION */
+/* ============================= */
+
+/* Token Balance + Gacha Button */
+
+.token-owned {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+}
+
+.token-balance {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+}
+
+.open-gacha-btn {
+    flex-shrink: 0;
+    padding: 4px 7px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: linear-gradient(135deg, #a855a0, #713b91);
+    color: white;
+
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.2;
+
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.open-gacha-btn:active {
+    transform: scale(0.92);
+}

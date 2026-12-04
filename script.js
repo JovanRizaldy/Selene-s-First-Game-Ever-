@@ -107,12 +107,12 @@ const POINTS_PER_TOKEN = 100;
 // Load saved progress
 let totalPoints = Math.max(
     0,
-    Number(localStorage.getItem("seleneTotalPoints")) || 0
+    Number(localStorage.getItem("DummyTotalPoints")) || 0
 );
 
 let gachaTokens = Math.max(
     0,
-    Number(localStorage.getItem("seleneGachaTokens")) || 0
+    Number(localStorage.getItem("DummyGachaTokens")) || 0
 );
 
 // Reward display elements
@@ -134,8 +134,8 @@ function updateRewards() {
 
 // Save reward progress
 function saveRewards() {
-    localStorage.setItem("seleneTotalPoints", totalPoints);
-    localStorage.setItem("seleneGachaTokens", gachaTokens);
+    localStorage.setItem("DummyTotalPoints", totalPoints);
+    localStorage.setItem("DummyGachaTokens", gachaTokens);
 }
 
  // Select a random photo without repeating

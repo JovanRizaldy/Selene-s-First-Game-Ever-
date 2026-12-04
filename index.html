@@ -27,8 +27,8 @@
     <main class="game-container">
 
         <header class="game-header">
-            <h1>Puzzle-nya Selene</h1>
-            <p>Versi 2.4.063</p>
+            <h1>[DUMMY] Puzzle-nya Selene</h1>
+            <p>Versi 2.5.030</p>
         </header>
 
         <section class="game-board-section">
@@ -52,8 +52,19 @@
                     </div>
 
                     <div class="token-owned">
-                        <span>🎟️ Token kamu sekarang: </span>
-                        <strong id="gacha-tokens">0</strong>
+                        <div class="token-balance">
+                            <span>🎟️ Token kamu sekarang: </span>
+                            <strong id="gacha-tokens">0</strong>
+                        </div>
+
+                        <button
+                            id="open-gacha-btn"
+                            class="open-gacha-btn"
+                            type="button"
+                            onclick="window.location.href='./gacha.html'"
+                        >
+                            🎡 Gacha
+                        </button>
                     </div>
 
                 </div>
@@ -106,7 +117,7 @@
                 </div>
             </div>
         </section>
-
+        
         <footer>
             <p>dibuat karena aku kangen banget sehari ldr-an 14km karlos - UM :)</p>
         </footer>

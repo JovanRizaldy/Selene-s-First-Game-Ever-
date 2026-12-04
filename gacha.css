@@ -1,0 +1,595 @@
+
+/* ============================= */
+/* LOVE ROULETTE - BASE DESIGN */
+/* ============================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: #ffffff;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #493052 0%,
+            #21172F 45%,
+            #17111F 100%
+        );
+
+    color-scheme: dark;
+}
+
+.gacha-container {
+    width: 100%;
+    max-width: 500px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 25px 18px;
+}
+
+/* ============================= */
+/* HEADER */
+/* ============================= */
+
+.gacha-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.back-button {
+    display: block;
+    margin-bottom: 25px;
+
+    padding: 8px 13px;
+
+    border: 1px solid #60476b;
+    border-radius: 10px;
+
+    background: #30213D;
+    color: #e8c8ed;
+
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.gacha-header h1 {
+    font-size: 28px;
+    color: #ffc9ed;
+    margin-bottom: 8px;
+
+    text-shadow: 0 0 15px rgba(255, 150, 220, 0.3);
+}
+
+.gacha-header p {
+    color: #cbb8d7;
+    font-size: 13px;
+}
+
+/* ============================= */
+/* TOKEN BALANCE */
+/* ============================= */
+
+.gacha-token-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 14px 17px;
+    margin-bottom: 35px;
+
+    background: #292238;
+    border: 1px solid #49334f;
+    border-radius: 14px;
+
+    color: #e7d4ee;
+    font-size: 14px;
+}
+
+.gacha-token-card strong {
+    color: #ffb8e3;
+    font-size: 20px;
+}
+
+/* ============================= */
+/* ROULETTE WHEEL */
+/* ============================= */
+
+.roulette-section {
+    position: relative;
+
+    width: min(100%, 340px);
+    aspect-ratio: 1;
+
+    margin: 0 auto 30px;
+}
+
+.roulette-pointer {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+
+    transform: translateX(-50%);
+    z-index: 5;
+
+    color: #ffd1ed;
+    font-size: 35px;
+
+    filter: drop-shadow(0 3px 5px rgba(0,0,0,0.5));
+}
+
+.roulette-wheel {
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+    border: 7px solid #E5B85C;
+
+background: conic-gradient(
+    #4CAF50 0deg 158.4deg,
+    #2196F3 158.4deg 262.8deg,
+    #8E24AA 262.8deg 331.2deg,
+    #E5B85C 331.2deg 360deg
+);
+
+    box-shadow:
+        0 0 20px rgba(221, 130, 202, 0.3),
+        inset 0 0 15px rgba(0,0,0,0.3);
+
+    position: relative;
+
+    transform: rotate(0deg);
+    will-change: transform;
+}
+
+/* ============================= */
+/* SPIN BUTTON */
+/* ============================= */
+
+.spin-section {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.spin-button {
+    width: 180px;
+    padding: 15px;
+
+    border: none;
+    border-radius: 15px;
+
+    background: linear-gradient(
+        135deg,
+        #ed8dc8,
+        #a855a0
+    );
+
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+
+    box-shadow: 0 5px 20px rgba(220, 100, 190, 0.3);
+
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.spin-button:active {
+    transform: scale(0.94);
+}
+
+.spin-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.spin-section p {
+    margin-top: 10px;
+    color: #bca9ca;
+    font-size: 12px;
+}
+
+/* ============================= */
+/* REWARD COLLECTION */
+/* ============================= */
+
+.reward-section {
+    padding: 18px;
+
+    background: #292238;
+    border: 1px solid #49334f;
+    border-radius: 16px;
+}
+
+.reward-section h2 {
+    color: #ffc9ed;
+    font-size: 18px;
+    margin-bottom: 18px;
+}
+
+.reward-collection {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.empty-rewards {
+    text-align: center;
+    color: #bca9ca;
+    font-size: 13px;
+    padding: 15px 0;
+}
+
+
+/* ============================= */
+/* ROULETTE WHEEL MARKERS */
+/* ============================= */
+
+
+/* ============================= */
+/* ROULETTE RARITY LABELS */
+/* ============================= */
+
+.wheel-marker {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 72px;
+    height: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 20px;
+
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+
+    color: white;
+    white-space: nowrap;
+
+    pointer-events: none;
+    z-index: 2;
+}
+
+.wheel-marker-common {
+    background: #A94E91;
+    border: 1px solid #F3B3DE;
+}
+
+.wheel-marker-rare {
+    background: #593C79;
+    border: 1px solid #B99BE6;
+}
+
+.wheel-marker-epic {
+    background: #D47BB0;
+    border: 1px solid #FFD0EB;
+    color: #38152F;
+}
+
+.wheel-marker-legend {
+    background: linear-gradient(
+        135deg,
+        #FFE9A3,
+        #C58B32
+    );
+
+    border: 1px solid #FFF1C2;
+    color: #38230B;
+}
+
+
+/* ============================= */
+/* REWARD RESULT POPUP */
+/* ============================= */
+
+.reward-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+
+    z-index: 9999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    box-sizing: border-box;
+    padding: 20px;
+
+    background: rgba(12, 7, 22, 0.82);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    overflow-y: auto;
+    pointer-events: auto;
+}
+
+.reward-popup.hidden {
+    display: none;
+}
+
+.reward-popup-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 340px;
+    margin: auto;
+
+    box-sizing: border-box;
+    flex-shrink: 0;
+
+    padding: 30px 24px;
+
+    text-align: center;
+
+    background: linear-gradient(
+        145deg,
+        #30203f,
+        #1d142b
+    );
+
+    border: 1px solid rgba(212, 123, 176, 0.5);
+    border-radius: 24px;
+
+    box-shadow:
+        0 0 30px rgba(212, 123, 176, 0.2),
+        0 15px 40px rgba(0, 0, 0, 0.4);
+
+    animation: rewardPopupAppear 0.45s ease;
+}
+
+.reward-popup-title {
+    margin-bottom: 20px;
+
+    color: #f5b8df;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.reward-emoji {
+    margin: 10px 0;
+
+    font-size: 70px;
+
+    animation: rewardEmojiBounce 1s ease infinite;
+}
+
+.reward-popup-content h2 {
+    margin: 12px 0 8px;
+
+    color: #ffffff;
+    font-size: 23px;
+}
+
+.reward-popup-content p {
+    display: inline-block;
+
+    margin: 0 0 24px;
+    padding: 6px 16px;
+
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+
+    background: #593c79;
+    border-radius: 20px;
+}
+
+#reward-close-button {
+    width: 100%;
+
+    padding: 12px;
+
+    border: none;
+    border-radius: 12px;
+
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+
+    background: linear-gradient(
+        135deg,
+        #d47bb0,
+        #8b4c9e
+    );
+
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+#reward-close-button:active {
+    transform: scale(0.95);
+}
+
+
+/* Popup animations */
+
+@keyframes rewardPopupAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes rewardEmojiBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+
+/* ============================= */
+/* RARITY-SPECIFIC POPUP EFFECTS */
+/* ============================= */
+
+#reward-rarity {
+    transition: all 0.3s ease;
+}
+
+/* COMMON - GREEN */
+#reward-rarity.rarity-common {
+    background: linear-gradient(135deg, #4CAF50, #237A3B);
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(76, 175, 80, 0.4);
+}
+
+/* RARE - BLUE */
+#reward-rarity.rarity-rare {
+    background: linear-gradient(135deg, #42A5F5, #1565C0);
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(66, 165, 245, 0.5);
+}
+
+/* EPIC - PURPLE */
+#reward-rarity.rarity-epic {
+    background: linear-gradient(135deg, #AB47BC, #6A1B9A);
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(171, 71, 188, 0.6);
+}
+
+/* LEGEND - GOLD */
+#reward-rarity.rarity-legend {
+    background: linear-gradient(135deg, #FFE9A3, #E5B85C, #C58B32);
+    color: #38230b;
+
+    box-shadow:
+        0 0 12px rgba(255, 215, 120, 0.8),
+        0 0 28px rgba(229, 184, 92, 0.55);
+
+    animation: legendGlow 1.5s ease-in-out infinite alternate;
+}
+
+/* LEGEND GLOW ANIMATION */
+@keyframes legendGlow {
+    from {
+        box-shadow:
+            0 0 10px rgba(255, 215, 120, 0.6),
+            0 0 20px rgba(229, 184, 92, 0.3);
+    }
+
+    to {
+        box-shadow:
+            0 0 18px rgba(255, 215, 120, 1),
+            0 0 35px rgba(229, 184, 92, 0.75);
+    }
+}
+
+
+/* ============================= */
+/* REWARD COLLECTION CARDS */
+/* ============================= */
+
+.reward-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px;
+
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+
+    transition: transform 0.2s ease;
+}
+
+.reward-item:active {
+    transform: scale(0.98);
+}
+
+.collection-reward-emoji {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    font-size: 24px;
+
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+}
+
+.collection-reward-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    flex: 1;
+    min-width: 0;
+}
+
+.collection-reward-info strong {
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.collection-reward-info span {
+    font-size: 11px;
+    color: #bca9ca;
+}
+
+.collection-reward-owned {
+    padding: 5px 9px;
+
+    color: #f5b8df;
+    font-size: 10px;
+    font-weight: bold;
+
+    background: rgba(212, 123, 176, 0.15);
+    border: 1px solid rgba(212, 123, 176, 0.3);
+    border-radius: 20px;
+}
+
+
+/* Rarity-specific collection cards */
+
+.reward-item.collection-common {
+    border-left: 3px solid #A94E91;
+}
+
+.reward-item.collection-rare {
+    border-left: 3px solid #8B6BC0;
+}
+
+.reward-item.collection-epic {
+    border-left: 3px solid #D47BB0;
+    background: rgba(212, 123, 176, 0.07);
+}
+
+.reward-item.collection-legend {
+    border-left: 3px solid #E5B85C;
+
+    background: rgba(229, 184, 92, 0.07);
+
+    box-shadow: 0 0 12px rgba(229, 184, 92, 0.08);
+}
