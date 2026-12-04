@@ -101,6 +101,18 @@ function updateTokenDisplay() {
 // Display initial balance
 updateTokenDisplay();
 
+// Sync token balance when the puzzle updates it in another tab
+window.addEventListener("storage", (event) => {
+    if (event.key === "seleneGachaTokens") {
+        gachaTokens = Math.max(
+            0,
+            Number(event.newValue) || 0
+        );
+
+        updateTokenDisplay();
+    }
+});
+
 /* ============================= */
 /* GENERATE ROULETTE WHEEL */
 /* ============================= */
