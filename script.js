@@ -132,15 +132,30 @@ function updateRewards() {
     updateProgress();
 }
 
-// Sync token balance when Love Roulette updates it
+// Sync token balance with Love Roulette
+function syncGachaTokens() {
+    gachaTokens = Math.max(
+        0,
+        Number(localStorage.getItem("seleneGachaTokens")) || 0
+    );
+
+    updateRewards();
+}
+
+// Detect changes from another tab
 window.addEventListener("storage", (event) => {
     if (event.key === "seleneGachaTokens") {
-        gachaTokens = Math.max(
-            0,
-            Number(event.newValue) || 0
-        );
+        syncGachaTokens();
+    }
+});
 
-        updateRewards();
+// Sync when returning to the puzzle page
+window.addEventListener("pageshow", syncGachaTokens);
+window.addEventListener("focus", syncGachaTokens);
+
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+        syncGachaTokens();
     }
 });
 
