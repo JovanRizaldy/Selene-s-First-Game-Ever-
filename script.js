@@ -132,6 +132,18 @@ function updateRewards() {
     updateProgress();
 }
 
+// Sync token balance when Love Roulette updates it
+window.addEventListener("storage", (event) => {
+    if (event.key === "seleneGachaTokens") {
+        gachaTokens = Math.max(
+            0,
+            Number(event.newValue) || 0
+        );
+
+        updateRewards();
+    }
+});
+
 // Save reward progress
 function saveRewards() {
     localStorage.setItem("DummyTotalPoints", totalPoints);
